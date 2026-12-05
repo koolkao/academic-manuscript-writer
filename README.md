@@ -36,8 +36,9 @@ URL and restrict network access in your agent settings.
   Ledger (`C01`, `C02`, …), and pauses for the author to confirm the spine before full drafting.
 - **Standalone visual spine.** Strictly separates `[measured data]` from `[conceptual schematic]`,
   enforces the standalone caption test, supports multimodal visual audits of rendered figures, and
-  offers three distinct synthesis-figure concepts when a synthesis graphic is warranted (opt-in for
-  clinical reports under tight display caps).
+  plans a memorable headline figure for every manuscript (framing, key terms and their
+  relationships, the study, and the major findings) with three distinct concepts for the author to
+  choose from.
 - **Isolated four-lens adversarial review.** Runs in a fresh subagent using an explicit Isolation
   Brief (excluding `manuscript-plan.md` and `revision-notes.md`), applies a general 7-step
   per-claim attack procedure across study designs, verifies every finding against the full text
@@ -62,7 +63,7 @@ Five modes with explicit defaults; narrow requests get direct answers without mu
 | Mode | Use when… |
 | --- | --- |
 | `plan` *(default for raw notes)* | Finding the story (2–4 candidate spines + one-sentence thesis) or building `manuscript-plan.md` + `figure-plan.md` |
-| `figure` | Designing figure sequences, rewriting captions, auditing rendered images, or comparing 3 synthesis-figure concepts |
+| `figure` | Designing figure sequences, rewriting captions, auditing rendered images, or planning the headline figure (3 concepts) |
 | `draft` *(default for existing drafts)* | Drafting or restructuring sections, Key Points, Declarations, Cover Letter, and running the consistency sweep |
 | `review` *(default for critique)* | Running an isolated four-lens pre-submission adversarial red-team (`adversarial-review.md`) |
 | `respond` | Responding to real peer reviews (`rebuttal-plan.md` + quote-verified `response-letter.md`) |
@@ -131,6 +132,7 @@ python3 scripts/check_manuscript.py path/to/manuscript-or-dir \
 | Declarations & budgets | `DEC-01`, `DEC-02`, `BUD-01`–`BUD-03`, `LIM-01` | `WARN` | Exact `academic-humanizer` `DECLARATION_HEAD` lock-safe headings (`DEC-01`/`DEC-02`), word budgets (`BUD-*`), field-calibrated Discussion limitations share (`LIM-01`: >35% clinical / >25% computational) |
 | Ledger | `LED-01`–`LED-04`, `LED-06` / `LED-05`, `LED-07` | `FAIL` / `WARN` | Missing/duplicate/invalid ledger IDs & statuses, verified claim without source (`LED-04`), gap targeting main section (`LED-06`); unverified claims (`LED-05`) & missing values (`LED-07`) |
 | Adversarial review | `REV-00`, `REV-01`, `REV-02`, `REV-04`, `REV-06` / `REV-03`, `REV-05` | `FAIL` / `WARN` | Empty review (`REV-00`), deny-by-default unresolved `FATAL` (`REV-01`), inline-vs-matrix conflict (`REV-02`), unlocated resolved `FATAL` (`REV-04`), contradictory Verdict (`REV-06`), open `MAJOR` (`REV-05`) |
+| Language | `LNG-01` | `WARN` | Non-US or dated spelling in prose outside References (`randomisation`, `programme`, `analysed`, `whilst`, `paediatric`), with the US form suggested; `--accept LNG-01` for venues that require British spelling |
 | Peer-review rebuttal | `REB-01`, `REB-02` / `REB-03`, `REB-04` | `FAIL` (`REB-01` `WARN` in draft) / `WARN` | Non-standard/unresolved rebuttal statuses (`REB-01`), verbatim quote mismatch in `response-letter.md` (`REB-02`), unverified letter (`REB-03`), rebuttal ID missing from letter (`REB-04`) |
 
 ## Examples

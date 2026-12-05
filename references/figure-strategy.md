@@ -40,28 +40,68 @@ narrative**:
 5. **Consistent visual grammar:** Keep identical color assignments across every figure (e.g., if
    Early Rehab is Okabe–Ito blue `#0072B2` in Fig. 1, keep it `#0072B2` in Figs. 2–4).
 
-## 3. Central synthesis figure (default when warranted; opt-in for clinical reports)
+## 3. Headline figure (planned for every full manuscript)
 
-Propose a **central synthesis figure** (Figure 1, concluding summary figure, or graphical abstract)
-when the paper has a multi-part mechanism, method workflow, or synthesis message that benefits from
-one anchor visual.
+Every full manuscript plan includes a **headline figure**: one memorable image that gives a reader
+the take-home message in about five seconds and the whole paper in about one minute. It is the
+figure a reader would sketch on a whiteboard when telling a colleague about the paper.
 
-- **Opt-in for clinical cohort/trial reports:** Many clinical journals impose a strict 4–5 display
-  item cap where a STROBE/CONSORT flow diagram, primary outcome plot, and subgroup forest plot
-  already tell the complete story. Do not force a synthesis graphic when primary data figures carry
-  the paper — note `Central synthesis figure: omitted — <reason>` in `figure-plan.md` and proceed.
-- **When a synthesis graphic *is* warranted, offer three genuinely different visual architectures**
-  (never three palettes of the same box-and-arrow flowchart):
-  1. **Integrated scientific illustration:** connects clinical/biological/physical context,
-     mechanism or workflow, and primary quantitative takeaway in one visual landscape.
-  2. **Comparative / explanatory architecture:** contrasts comparator vs. proposed regime or failure
-     mode vs. fix without strawmen.
-  3. **Data-led / novel relationship visual:** anchors the graphic in an actual measured tradeoff
-     surface, dose–response spline, trajectory, or frontier plot.
-- For each concept, specify 5 crisp items: **Core takeaway**, **Panel layout & focal anchor**,
-  **`[measured data]` vs. `[conceptual schematic]` boundary**, **Key annotations + draft
-  finding-first caption**, and **Effort & tradeoff**. Recommend one concept and confirm with the
-  author before locking downstream prose.
+### 3.1 What the headline figure shows
+
+Build it from these five parts, in this reading order:
+
+1. **Framing:** the problem or question, drawn as a picture rather than a sentence (the clinical
+   scene, the biological system, the failure mode, the decision a clinician faces).
+2. **Terms and relationships:** the 3–6 key concepts, each drawn once with a short on-figure
+   label, and the relationships between them shown as labeled links (*"measured by"*, *"predicts"*,
+   *"associated with"*, *"compared against"*). Link labels follow the evidence: a causal arrow only
+   for causal evidence.
+3. **The study:** design, population or data source, `n`, comparison, and primary outcome, as one
+   compact strip or inset.
+4. **Major findings:** the 1–3 main results as `[measured data]`, with exact values, uncertainty,
+   and `n` from the supplied results.
+5. **Take-home message:** one plain-language line that matches the locked one-sentence thesis.
+
+Design rules:
+
+- **One focal anchor.** One visual element is the largest and draws the eye first, and it carries
+  the take-home message. Everything else supports it.
+- **Memorable over complete.** One strong visual idea (a contrast, a gap, a curve that bends, a
+  before/after) beats a box-and-arrow summary of every section. Detail belongs in Figures 2–K.
+- **Words on the figure use the manuscript's terms.** Use the same standard terms as the text
+  (`references/section-craft.md` §3a and `protect-terms.txt`), so the figure also works as a visual
+  glossary.
+- **Boundary rule applies in full (§1).** Framing and concept parts are `[conceptual schematic]`;
+  findings are `[measured data]` from a named source. Never imply benefit the design cannot show.
+
+### 3.2 Three concepts, then an author choice
+
+Every concept shows all five parts of §3.1, each drawn on the figure. A figure that shows only
+results is a results figure: plan it in the main sequence, and keep the headline figure as its own
+item (a visual abstract or slide when the display cap is full).
+
+Offer three genuinely different visual architectures (never three palettes of the same flowchart):
+
+1. **Integrated scientific illustration:** context, concepts, study, and the main quantitative
+   result in one visual landscape.
+2. **Comparative / explanatory architecture:** comparator vs. proposed approach, or failure mode
+   vs. fix, without strawmen.
+3. **Data-led visual:** the measured result itself (tradeoff frontier, dose–response curve,
+   trajectory) is the focal anchor, with concepts and study drawn around it.
+
+For each concept, fill the template slots: **Take-home message**, **Focal anchor & reading path**,
+**Terms & relationships shown**, **Study strip**, **Findings shown (with source)**, **Empirical
+boundary**, **Draft finding-first caption**, **5-second test** (what a reader would say after one
+glance), and **Effort & tradeoff**. Recommend one concept. **Author Gate:** the author chooses the
+concept before captions and prose are locked.
+
+### 3.3 Placement
+
+Planning the headline figure is always part of `plan` and `figure` mode; where it appears is the
+author's decision. Options: Figure 1, a concluding summary figure, the graphical or visual
+abstract, or (for clinical journals with a 4–5 display-item cap already filled by the flow
+diagram, primary outcome plot, and forest plot) the visual abstract, cover letter, or talk slides.
+Record the placement in `figure-plan.md`.
 
 ## 4. Universal visual quality rules
 

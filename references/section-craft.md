@@ -42,12 +42,53 @@ When a target venue is named, apply its house conventions from the start and rec
     descriptions or measured observations.
   - Use declarative headings (*"Calibration drift under standard pruning"*), never rhetorical
     questions (*"Why does AUROC fail?"*) or opaque labels (*"Stage 1"*).
+- **Plain, modern US English (see §3a).**
 - **Structural-not-prose mirroring (self-plagiarism guard):** Mirror section organization and
   paragraph jobs from reference papers — never reuse phrasing or literature-review prose verbatim.
 - **Cite every factual background claim:** Never write uncited background statistics ("roughly one
   in four patients", "prior studies reported mixed results") without a verified citekey from the
   project's reference library — if missing, flag it in `revision-notes.md` (or with the project's
   `[PENDING: ...]` convention) rather than fabricating a citekey.
+
+## 3a. Plain, modern US English
+
+The science is complex, so the words should be simple. Write every draft so that a busy reader in
+the field can follow each sentence on the first read:
+
+1. **US spelling, always.** *randomization, analyze, behavior, center, tumor, modeling, labeled,
+   program, gray, pediatric, anesthesia, hemorrhage, edema, while, among*. Keep non-US spelling only
+   inside proper nouns (journal names, institutions), direct quotes, and reference-list entries.
+   When the author confirms that the venue requires British spelling, record it in
+   `manuscript-plan.md` and run the checker with `--accept LNG-01`.
+2. **The standard term for each concept.** Use the phrase a reader would see in recent papers in
+   the target journal, the reporting guideline, or MeSH: *pain condition*, *inclusion criteria*,
+   *follow-up*, *loss to follow-up*, *adverse event*, *primary outcome*, *sensitivity analysis*,
+   *external validation*. Choose one term per concept and use it in every section (add it to
+   `protect-terms.txt`). Technical terms with a defined meaning (*hazard ratio*, *incidence*,
+   *calibration*, *immortal time bias*) are standard terms: keep them exactly.
+3. **The simplest accurate word.**
+
+   | Write | Instead of |
+   |---|---|
+   | use | utilize, utilise, employ, make use of |
+   | to | in order to |
+   | before / after | prior to / subsequent to |
+   | start, end | commence, terminate |
+   | show | demonstrate (for a simple result), evince |
+   | help, allow | facilitate |
+   | most | the majority of |
+   | because | due to the fact that, owing to |
+   | while, among | whilst, amongst |
+   | until now, so far | hitherto, heretofore |
+   | this, these | the aforementioned, the said |
+   | explain, clarify | elucidate |
+   | improve, reduce | ameliorate |
+
+4. **One idea per sentence.** Put the actor first when it matters (*"We excluded 212 patients"*),
+   keep subject and verb close, and break a sentence that needs two semicolons into two sentences.
+
+Read each paragraph aloud once: a word you would not say to a colleague at a conference gets
+replaced with the word you would say.
 
 ## 4. Four structural AI-draft tells to eliminate while drafting
 

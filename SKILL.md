@@ -1,11 +1,11 @@
 ---
 name: academic-manuscript-writer
-version: 0.3.0
+version: 0.4.0
 description: |
   Use when framing, planning, structuring, drafting, visually designing, adversarially red-teaming,
   or responding to peer review for an academic or scientific manuscript (clinical, biomedical,
   computational, methods, or review). Owns story spines, Claims-Evidence Ledgers, section
-  architecture, figure sequencing and multimodal visual audits, field-calibrated drafting, venue
+  architecture, headline figures, figure sequencing and multimodal visual audits, field-calibrated drafting, venue
   house style, submission deliverables (Key Points, declarations, cover letter, response letter),
   and cross-section consistency sweeps (Markdown primary with wordcraft-cli + Zotero .docx builds,
   and LaTeX). Not for sentence-level AI-tell humanizing or voice matching of an already-structured
@@ -51,10 +51,13 @@ Apply top-down. A lower priority never overrides a higher one.
   review from a title or abstract alone. If full methods/results are absent, list what was
   inspected and label the read provisional (`references/story-and-framing.md`).
 - **Measured vs. schematic boundary.** Tag visual elements `[measured data]` or
-  `[conceptual schematic]`, and verify captions carry the story standalone. Offer three distinct
-  synthesis-figure concepts when a synthesis graphic or graphical abstract is warranted; keep it
-  opt-in for clinical cohort or trial reports under tight display caps
+  `[conceptual schematic]`, and verify captions carry the story standalone
   (`references/figure-strategy.md`).
+- **Plan a headline figure for every full manuscript.** One memorable image that frames the
+  problem, defines the key terms and their relationships, shows the study, and shows the major
+  findings, so a reader gets the take-home message at a glance. Offer three distinct concepts;
+  the author chooses the concept and where it goes (Figure 1, graphical abstract, or visual
+  abstract only under tight display caps) (`references/figure-strategy.md` §3).
 - **Field-calibrated limitations.** Keep internal critique exhaustive. In published prose, follow
   field norms (e.g., STROBE item 19 full limitations paragraph for clinical cohorts, ~20–35% of
   Discussion; concise bounded caveats for computational papers, ~10–25%) without defensive filler
@@ -62,6 +65,10 @@ Apply top-down. A lower priority never overrides a higher one.
 - **No structural AI-draft tells.** Cut reading instructions ("interpreted with caution"), counted
   prefaces ("there are three limitations"), and self-rankings ("our most important finding is").
   Keep natural signposting and "we" (`references/section-craft.md`).
+- **Plain, modern US English.** Draft in US spelling (*randomization*, *program*, *analyze*,
+  *pediatric*), name each concept with the standard term the field uses (*pain condition*,
+  *inclusion criteria*, *follow-up*), and choose the simplest accurate word (*use*, *before*,
+  *while*, *among*). Complex ideas need simple words (`references/section-craft.md` §3a).
 - **Sweep, don't patch.** When a number, figure, table, or claim changes, sweep Title, Abstract,
   Key Points, Intro, Results, Discussion, Captions, and Response Letter together
   (`references/revision-and-rebuttal.md`).
@@ -83,7 +90,7 @@ Apply top-down. A lower priority never overrides a higher one.
 | Action | Do directly | Stop and confirm with author |
 |---|---|---|
 | Propose 2–4 candidate story spines, section budgets, figure sequence | Yes | **Gate:** author chooses the story spine before full drafting |
-| Propose synthesis-figure concepts (when warranted) | Yes | **Gate:** author approves concept before detailed caption/prose lock |
+| Propose headline-figure concepts | Yes | **Gate:** author approves concept before detailed caption/prose lock |
 | Draft or restructure prose from supplied evidence; apply venue style | Yes | Never invent missing numbers, citations, or registration IDs |
 | Fix wording, signposting, captions, cross-section drift (Rungs 1–3) | Yes | — |
 | Narrow a central headline claim (Rung 4) | Propose wording | **Gate:** author approves central claim narrowing |
@@ -102,7 +109,7 @@ Pick the mode from the request. Do not force multi-file folders onto narrow task
 | Mode | Use when | Primary output | References |
 |---|---|---|---|
 | **plan** | Notes/results ready; "find the story", "outline", "blueprint" | 2–4 candidate spines + one-sentence thesis (quick), or `manuscript-plan.md` + `figure-plan.md` (full) | `references/story-and-framing.md`, `references/field-and-reporting.md`, `references/figure-strategy.md` |
-| **figure** | "figure sequence", "central figure", "audit figures" | Standalone figure sequence + captions, multimodal visual audit of images, or 3-concept synthesis graphic (when warranted) | `references/figure-strategy.md` |
+| **figure** | "figure sequence", "headline figure", "central figure", "graphical abstract", "audit figures" | Headline figure plan (3 concepts), standalone figure sequence + captions, or multimodal visual audit of images | `references/figure-strategy.md` |
 | **draft** | Writing or restructuring sections, full draft, declarations, Key Points, cover letter | `<name>.draft.<ext>` or `<name>.structural.<ext>`, `revision-notes.md`, `protect-terms.txt`, consistency sweep | `references/section-craft.md`, `references/field-and-reporting.md`, `references/humanizer-handoff.md` |
 | **review** | "adversarial review", "red-team", "Reviewer 2" | `adversarial-review.md` (fresh subagent, four lenses, verified findings, 6-rung fix matrix) | `references/adversarial-review.md` |
 | **respond** | Real peer-review reports received; "rebuttal", "response letter" | `rebuttal-plan.md` + `response-letter.md` + quote-verified consistency sweep | `references/revision-and-rebuttal.md` |
@@ -117,9 +124,9 @@ files.
    (`zotero.json` / `manuscript-refs.json` / `.bib`), and any existing project files (`PLAN.md`,
    `STATUS.md`, `protect.txt`, `.keys.md`).
 2. **Frame and plan.** Draft 2–4 candidate story spines, apply the one-sentence thesis test, build
-   the Claims-Evidence Ledger (`C01`…), and map section budgets and the standalone figure sequence.
-   **Author Gate:** stop for the author to confirm the story spine (and central synthesis-figure
-   concept, if used) before drafting the full manuscript.
+   the Claims-Evidence Ledger (`C01`…), map section budgets and the standalone figure sequence, and
+   plan the headline figure (three concepts). **Author Gate:** stop for the author to confirm the
+   story spine and the headline-figure concept and placement before drafting the full manuscript.
 3. **Draft or restructure.** Write `<name>.draft.md` or `<name>.structural.md` (or update
    `<name>.keys.md` if explicitly editing in place) with venue house style and lock-safe
    declaration headings. When restructuring an existing manuscript, run `academic-humanizer`'s
@@ -153,7 +160,7 @@ Templates live in `templates/`. Prefer existing project filenames (`PLAN.md`, `S
 | Artifact | Contents |
 |---|---|
 | `manuscript-plan.md` *(or `PLAN.md`)* | Venue & house style, candidate spines, locked thesis, Claims-Evidence Ledger (`C01`…), section jobs & budgets, main vs. supplement allocation. |
-| `figure-plan.md` | Visual grammar, optional 3-concept central synthesis graphic, supporting sequence with `[measured data]` / `[conceptual schematic]` tags, standalone caption test. |
+| `figure-plan.md` | Visual grammar, headline figure (content spec + 3 concepts + placement), supporting sequence with `[measured data]` / `[conceptual schematic]` tags, standalone caption test. |
 | `<name>.draft.<ext>` / `<name>.structural.<ext>` | Drafted or restructured manuscript (original untouched; `.revised.` reserved for `academic-humanizer`). |
 | `adversarial-review.md` | Isolation manifest, 3-sentence rejection pre-mortem, four-lens verified critique, single-source Decision Matrix, residual objections (when zero open MAJOR/FATAL). |
 | `revision-notes.md` *(or `STATUS.md`)* + `protect-terms.txt` | Substantive changes, unresolved author items, limitations rationale, checker output, `academic-humanizer` handoff packet, one-term-per-line protect file. |

@@ -96,6 +96,7 @@ matter most while drafting:
 - **Protect file:** `protect-terms.txt` (or `protect.txt`)
 - **Recommended mode:** `edit` (or `voice` with author prior paper: `<sample_path>`)
 - **Target venue & house style:** `<e.g., JAMA Network Open — AMA style (P < .001, percentage points, ≥, −)>`
+- **Spelling & register:** `US English; plain words; standard field terms (see protect file)`
 - **Locked one-sentence thesis:** `<exact contribution sentence>`
 - **Protected claim boundaries:**
   - `<e.g., Observational cohort: preserve "associated with"; never upgrade to causal verbs>`

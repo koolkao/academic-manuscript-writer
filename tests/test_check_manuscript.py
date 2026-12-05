@@ -293,6 +293,30 @@ class TestCheckManuscript(unittest.TestCase):
             rep_d = cm.run_checks(docx, _make_args())
             self.assertEqual(rep_d.fails, [])
 
+    def test_us_spelling_lng01_flags_prose_but_not_references(self) -> None:
+        """LNG-01 flags British/dated spellings in prose with US hints, skips References and US words."""
+        md = (
+            "# Trial\n\n## Abstract\n\nWe randomised adults whilst the programme ran.\n\n"
+            "## Methods\n\nWe analysed paediatric anaesthesia behaviour and modelling.\n"
+            "Analyses, exercise, premise, parameters, and colorful honors are fine.\n\n"
+            "## References\n\n1. Smith J. Randomisation in Anaesthesia. Br J Anaesth. 2020.\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "paper.md"
+            p.write_text(md, encoding="utf-8")
+            rep = cm.run_checks(p, _make_args(stage="draft"))
+            lng = [w for w in rep.warns if w.rule == "LNG-01"]
+            self.assertEqual(len(lng), 1, rep.warns)
+            msg = lng[0].msg
+            for bad, good in [("randomised", "randomized"), ("whilst", "while"), ("programme", "program"),
+                              ("analysed", "analyzed"), ("paediatric", "pediatric"),
+                              ("anaesthesia", "anesthesia"), ("behaviour", "behavior"), ("modelling", "modeling")]:
+                self.assertIn(f"'{bad}' → '{good}'", msg)
+            for ok in ("analyses", "exercise", "premise", "parameters", "colorful", "honors", "randomisation"):
+                self.assertNotIn(f"'{ok}'", msg)
+            accepted = cm.run_checks(p, _make_args(stage="draft", accept=["LNG-01"]))
+            self.assertFalse([w for w in accepted.warns if w.rule == "LNG-01"])
+
     def test_rule_catalog_sync_with_code_and_readme(self) -> None:
         """Every rule ID in code and README must exist in RULE_CATALOG with consistent naming."""
         catalog_ids = {rid for rid, _, _ in cm.RULE_CATALOG}

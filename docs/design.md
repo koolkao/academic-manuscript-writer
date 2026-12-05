@@ -24,8 +24,8 @@ existing project conventions (`PLAN.md`, `STATUS.md`, `protect.txt`, `[PENDING: 
 - Turn raw results, tables, notes, or rough drafts into a coherent argument organized for readers,
   with explicit Author Decision Gates before full drafting or central claim narrowing.
 - Make the figure sequence carry the paper with `[measured data]` vs. `[conceptual schematic]`
-  separation and standalone captions (keeping 3-concept synthesis graphics opt-in for clinical
-  reports under tight display caps).
+  separation and standalone captions, anchored by a headline figure that is always planned (its
+  placement is the author's call under tight display caps).
 - Catch fatal framing, methodological, and numerical flaws *before* submission through an isolated
   four-lens adversarial review built on a general 7-step per-claim attack procedure, mandatory
   finding verification before ranking, and single-source-of-truth matrix status.

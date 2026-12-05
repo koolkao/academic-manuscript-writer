@@ -168,6 +168,7 @@ RULE_CATALOG: list[tuple[str, str, str]] = [
     ("REB-02", "FAIL", "Quoted manuscript revision in response-letter.md not found verbatim in manuscript"),
     ("REB-03", "WARN", "response-letter.md has zero verified revision quotes or unchecked quoted blockquotes"),
     ("REB-04", "WARN", "Critique ID in rebuttal-plan.md missing from response-letter.md"),
+    ("LNG-01", "WARN", "Non-US or dated spelling in prose (randomisation, programme, whilst, analysed); --accept for UK venues"),
     ("STY-01", "WARN", "[--style] Reading instruction ('interpreted with caution')"),
     ("STY-02", "WARN", "[--style] Reading instruction ('readers should note/bear in mind')"),
     ("STY-03", "WARN", "[--style] Counted preface ('there are three main limitations')"),
@@ -196,6 +197,61 @@ STRUCTURAL_TELL_PATTERNS = [
     ("STY-03", re.compile(r"\bthere\s+are\s+(?:two|three|four|five|six|\d+)\s+(?:key|main|major|primary|notable|important)\s+(?:limitations|advantages|contributions|findings|reasons|factors)\b", re.I), "counted preface"),
     ("STY-04", re.compile(r"\bour\s+most\s+(?:important|informative|compelling|striking|consequential)\s+(?:finding|result)\b", re.I), "self-ranking of own results"),
 ]
+
+# Non-US / dated spellings (LNG-01). Exact words map to a US form; stems get a generic hint.
+_ISE_STEMS = (
+    "random|optim|character|standard|minim|maxim|summar|recogn|organ|util|priorit|categor|general|"
+    "normal|hospital|stabil|visual|emphas|critic|final|initial|parameter|operational|harmon|penal|"
+    "real|special|stigmat|dichotom|central|local|personal|individual|apolog|familiar|immun"
+)
+NON_US_SPELLING_RE = re.compile(
+    r"\b(?:"
+    rf"(?:{_ISE_STEMS})is(?:e|ed|es|ing|ation|ations)"
+    r"|analys(?:e|ed|ing)"
+    r"|(?:behavio|colo|favo|tumo|labo|hono|humo|neighbo|odo|vapo)ur\w*"
+    r"|centre[sd]?|fibres?|litres?|metres?|calibre"
+    r"|\w*(?:anaesth|haemo|haema|oedem|oesoph|paediatr|orthopaed|leukaem|ischaem|anaem|oestr|"
+    r"diarrhoea|gynaec|aetiol|faec|foet)\w*"
+    r"|model(?:led|ling)|label(?:led|ling)|signal(?:led|ling)|travel(?:led|ling)|cancel(?:led|ling)|"
+    r"counsel(?:led|ling)|fuel(?:led|ling)|total(?:led|ling)|level(?:led|ling)"
+    r"|programmes?|grey|whilst|amongst|learnt|judgement|defence|offence|licence|ageing|enrolment|"
+    r"fulfil|artefacts?|sulph\w+|manoeuvres?|sceptic\w*|hitherto|heretofore|thereof|therein|"
+    r"wherein|aforementioned"
+    r")\b",
+    re.I,
+)
+NON_US_SPELLING_MAP = {
+    "programme": "program", "programmes": "programs", "grey": "gray", "whilst": "while",
+    "amongst": "among", "learnt": "learned", "judgement": "judgment", "defence": "defense",
+    "offence": "offense", "licence": "license", "ageing": "aging", "enrolment": "enrollment",
+    "fulfil": "fulfill", "artefact": "artifact", "artefacts": "artifacts", "centre": "center",
+    "centres": "centers", "centred": "centered", "fibre": "fiber", "fibres": "fibers",
+    "litre": "liter", "litres": "liters", "metre": "meter", "metres": "meters", "calibre": "caliber",
+    "analyse": "analyze", "analysed": "analyzed", "analysing": "analyzing",
+    "hitherto": "until now", "heretofore": "until now", "thereof": "(rephrase)",
+    "therein": "(rephrase)", "wherein": "in which", "aforementioned": "this/these",
+}
+
+
+def us_spelling_hint(word: str) -> str:
+    w = word.lower()
+    if w in NON_US_SPELLING_MAP:
+        return NON_US_SPELLING_MAP[w]
+    if re.search(r"is(?:e|ed|es|ing|ation|ations)$", w):
+        return re.sub(r"is(e|ed|es|ing|ation|ations)$", r"iz\1", w)
+    if re.search(r"(?:led|ling)$", w):
+        return w.replace("lled", "led").replace("lling", "ling")
+    if "our" in w:
+        return w.replace("our", "or", 1)
+    for a, b in (("anaesth", "anesth"), ("haem", "hem"), ("oedem", "edem"), ("oesoph", "esoph"),
+                 ("paed", "ped"), ("orthopaed", "orthoped"), ("aem", "em"), ("oestr", "estr"),
+                 ("diarrhoea", "diarrhea"), ("gynaec", "gynec"), ("aetiol", "etiol"),
+                 ("faec", "fec"), ("foet", "fet"), ("sulph", "sulf"), ("manoeuvre", "maneuver"),
+                 ("sceptic", "skeptic")):
+        if a in w:
+            return w.replace(a, b, 1)
+    return "US spelling"
+
 
 CAUSAL_VERB_RE = re.compile(
     r"(?<!with\s)(?<!of\s)(?<!associated\swith\s)\b(?:causes|caused|causing|prevents|prevented|preventing|"
@@ -1625,6 +1681,36 @@ def check_opt_in_style(
             report.warn("STY-08", label, f"observational design causal verb(s): {', '.join(hits[:6])}" + (f" (+{len(hits)-6} more)" if len(hits) > 6 else ""))
 
 
+def check_us_spelling(
+    body_secs: list[tuple[str, int, list[tuple[int, str]]]],
+    front_texts: list[tuple[str, str]],
+    fmt: str,
+    label: str,
+    report: Report,
+) -> None:
+    """LNG-01: flag non-US or dated spellings in prose (References/Bibliography excluded)."""
+    hits: dict[str, list[str]] = {}
+    for sec_name, txt in front_texts:
+        for m in NON_US_SPELLING_RE.finditer(txt or ""):
+            hits.setdefault(m.group(0).lower(), []).append(sec_name)
+    for title, _, lines in body_secs:
+        if normalize_heading(title).lower().startswith(("references", "bibliography")):
+            continue
+        for ln, line in lines:
+            scan = mask_inline_code(line) if fmt != "tex" else line
+            for m in NON_US_SPELLING_RE.finditer(scan):
+                hits.setdefault(m.group(0).lower(), []).append(loc(label, ln, fmt))
+    if hits:
+        parts = [
+            f"'{w}' → '{us_spelling_hint(w)}' ({len(where)}x, first at {where[0]})"
+            for w, where in sorted(hits.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+        ]
+        report.warn(
+            "LNG-01", label,
+            "non-US or dated spelling(s): " + "; ".join(parts[:8]) + (f" (+{len(parts)-8} more)" if len(parts) > 8 else ""),
+        )
+
+
 # ---------------------------------------------------------------- checks: companion artifacts
 
 @dataclass
@@ -2245,6 +2331,10 @@ def run_checks(target: Path, args: argparse.Namespace) -> Report:
         )
         check_table_arithmetic(numbered, fmt, label, report)
         check_declarations_present(body_secs, total_words, label, report)
+        check_us_spelling(
+            body_secs, [("Title", title_text), ("Key Points", keypoints_text), ("Abstract", abstract_text)],
+            fmt, label, report,
+        )
         if args.style:
             check_opt_in_style(numbered, body_secs, keypoints_text, abstract_text, fmt, label, plan_meta.is_observational, report)
         if "bib" in artifacts:

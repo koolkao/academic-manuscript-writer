@@ -6,9 +6,20 @@
   - *Dual encoding:* Solid lines + filled circles (neuropathic); dashed lines + open squares (nociceptive); direct labels.
   - *Typography & export:* Double-column width (175 mm), ≥ 8 pt post-scaling, vector SVG/PDF or 600-dpi PNG for `.docx` assembly via `wordcraft-cli`.
 
-## Central Synthesis Figure (Optional — included here to clarify the 6-week landmark design)
+## Headline Figure
 
-- **Planned placement:** Figure 1 (anchoring Methods-to-Results transition)
+- **Take-home message (matches locked thesis):** Starting rehabilitation within 6 weeks of lumbar surgery is associated with better 12-month physical function, mostly in patients with neuropathic pain features.
+- **Planned placement (author decides):** Figure 1 (anchoring Methods-to-Results transition); the 6-week landmark design needs a picture, and the display cap leaves room.
+
+### Content spec (shared by all concepts)
+
+| Part | Content | Boundary |
+| --- | --- | --- |
+| Framing | When should rehabilitation start after lumbar decompression, and for whom? | `[conceptual schematic]` |
+| Terms | Early rehabilitation (start ≤ 6 weeks); 6-week landmark (time zero); neuropathic pain features (DN4 ≥ 4); PROMIS Physical Function; MCID responder (≥ 3.0-point gain) | `[conceptual schematic]` |
+| Relationships | Early rehabilitation — associated with → higher 12-month PROMIS PF; DN4 phenotype — modifies → size of that association (no causal arrows: observational cohort) | `[conceptual schematic]` |
+| Study | Retrospective cohort, 1,420 adults reoperation-free at 6 weeks; early vs. delayed/usual rehabilitation; IPTW-adjusted; primary outcome 12-month PROMIS PF | `[measured data]` (counts) |
+| Findings | +4.1 points (95% CI, 2.3–5.9); responder 64.2% vs. 44.5% in DN4 ≥ 4; interaction P = .004 — source: Table 2 | `[measured data]` |
 
 ### Concept 1 — Integrated Scientific Illustration
 - **Core takeaway:** A fixed 6-week landmark aligns exposure classification before outcome accrual and links neuropathic phenotype to higher 12-month functional responder rates.
@@ -33,6 +44,7 @@
 
 ### Selected Concept
 - **Choice:** Concept 3 (Data-Led / Novel Relationship Visual)
+- **5-second test:** "Starting rehab early goes with better function a year later, and the gap is biggest for nerve-type pain."
 - **Rationale:** Restricting the spline strictly to pre-landmark initiation weeks 1–6 prevents immortal-time reintroduction, while pairing it with Panel C separates individual MCID responder rates from group mean differences.
 
 ## Main Figure and Table Sequence

@@ -6,9 +6,20 @@
   - *Dual encoding:* Filled circles + solid line (CalPrune), open triangles + dashed line (Magnitude), open squares + dotted line (Taylor), horizontal reference line (Dense).
   - *Typography & export:* Double-column print width (175 mm), ≥ 8 pt post-scaling, vector SVG/PDF or 600-dpi PNG for `.docx` assembly via `wordcraft-cli`.
 
-## Central Synthesis Figure
+## Headline Figure
 
-- **Planned placement:** Figure 1 (anchoring Introduction-to-Methods)
+- **Take-home message (matches locked thesis):** Pruning attention heads with a calibration penalty keeps an ECG transformer's risk estimates accurate at other hospitals while making it 1.4 times faster.
+- **Planned placement (author decides):** Figure 1 (anchoring Introduction-to-Methods)
+
+### Content spec (shared by all concepts)
+
+| Part | Content | Boundary |
+| --- | --- | --- |
+| Framing | Smaller, faster ECG models can look accurate (AUROC) while their risk estimates drift at new hospitals | `[conceptual schematic]` |
+| Terms | Structured attention-head pruning; sparsity; calibration (ECE, calibration slope); discrimination (AUROC); external validation site | `[conceptual schematic]` |
+| Relationships | Magnitude pruning → keeps AUROC, loses calibration; calibration penalty → keeps both; sparsity → lower CPU latency | `[conceptual schematic]` |
+| Study | 12-layer 12-lead ECG transformer; three held-out hospitals (14,820 recordings); CalPrune vs. magnitude, Taylor, and dense baselines | `[measured data]` (counts) |
+| Findings | External ECE 0.019 vs. 0.054 at 75% sparsity; AUROC 0.931 vs. 0.934 dense; 1.4-fold CPU speedup — source: Table 1 | `[measured data]` |
 
 ### Concept 1 — Integrated Scientific Illustration
 - **Core takeaway:** CalPrune couples ECG attention-head pruning with a Brier calibration-sensitivity term so pruned 12-layer transformers preserve single-model risk probabilities across external hospitals.
@@ -32,6 +43,7 @@
 - **Effort & tradeoff:** Low–medium effort; dense with quantitative information, though three metrics on one plane are harder to scan than paired panels.
 
 ### Selected Concept (Author Gate Confirmed)
+- **5-second test:** "Ordinary pruning quietly breaks the model's probabilities at new hospitals; this method doesn't, and it is just as fast."
 - **Choice:** Concept 1 for Figure 1 (overview + external reliability contrast) paired with Concept 2's sparsity-curve diagnostic as Figure 2.
 - **Rationale:** Splitting the mechanism schematic (Fig. 1a–b) + external reliability contrast (Fig. 1c) from full sparsity-vs-ECE/AUROC curves (Fig. 2) keeps every panel uncluttered and maintains a crisp boundary between `[conceptual schematic]` and `[measured data]`.
 
