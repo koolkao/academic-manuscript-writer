@@ -57,6 +57,33 @@ are weaker or require unavailable data, and **confirm the chosen spine with the 
 drafting the full manuscript. Never force an honest exploratory or descriptive study into a fake
 "existing methods fail dramatically" conflict.
 
+### Framing principles (apply to every spine)
+
+- **Open with the reader's world and scientific task, not the mechanism.** Sentence 1 names the
+  practical or scientific setting the reader cares about today; sentence 2 introduces the problem or
+  statistical object as the means to that end.
+- **Credit prior work generously; pinpoint what is added.** State what is already established or
+  standard in the field first, then name precisely what this work adds. Never present a known
+  phenomenon as new, never write *"unlike X, we…"* or *"X fails"*, and avoid pointed ratios against
+  named papers — explain *why* results differ (different questions, data, or regimes) and frame
+  boundaries of established tools constructively.
+- **Show technical difference against a named comparator, never hype.** Ban self-promotional
+  priority/hype labels (*novel*, *first*, *only*, *SOTA*, *optimal*, *unprecedented*, *surprise*).
+  When claiming an advance over existing tools, name the comparator or category and state the exact
+  technical difference.
+- **Single-thesis, scope, and proportionality discipline.** One clear thesis wins (e.g., *validity,
+  not power*). Cut secondary metrics or analyses that invite misreading or dilute the main thesis.
+  Give administrative/process bookkeeping (preregistration machinery, protocol deviations,
+  development/review loops) space proportional to its scientific weight — typically one sentence in
+  the Abstract, a concise note in Methods/Results, and details in the Supplement/Appendix.
+- **Cross-field bridges and concrete analogies.** When adapting methods from another discipline,
+  briefly name the source discipline or classical analogue. For abstract mechanisms, include one
+  concrete, domain-relevant illustrative analogy labeled as illustrative.
+- **Titles that parse on first reading.** Avoid ambiguous shorthand, puns, or caveats in titles. For
+  methods or platform papers, lead with the method category and its defining properties, placing the
+  worked example or application second; alternatively, offer a short literally-true motif paired
+  with a plain subtitle naming the setting.
+
 ## 4. The one-sentence contribution test
 
 If you cannot state the paper's central contribution in one concrete, falsifiable sentence without

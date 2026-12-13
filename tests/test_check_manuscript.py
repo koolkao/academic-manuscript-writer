@@ -317,6 +317,23 @@ class TestCheckManuscript(unittest.TestCase):
             accepted = cm.run_checks(p, _make_args(stage="draft", accept=["LNG-01"]))
             self.assertFalse([w for w in accepted.warns if w.rule == "LNG-01"])
 
+    def test_style_hype_adversarial_and_condescending_labels(self) -> None:
+        """--style flags STY-09 hype, STY-10 'unlike X, we', and STY-11 condescending labels."""
+        md = (
+            "# Title\n\n## Introduction\n\n"
+            "Unlike prior baselines, we propose a novel SOTA estimator.\n\n"
+            "## Results\n\n"
+            "In toy simulations, the naive estimator produced unfaithful estimates.\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "paper.md"
+            p.write_text(md, encoding="utf-8")
+            default_rep = cm.run_checks(p, _make_args(stage="draft"))
+            self.assertFalse({w.rule for w in default_rep.warns} & {"STY-09", "STY-10", "STY-11"})
+            style_rep = cm.run_checks(p, _make_args(stage="draft", style=True))
+            style_rules = {w.rule for w in style_rep.warns}
+            self.assertTrue({"STY-09", "STY-10", "STY-11"} <= style_rules, style_rep.warns)
+
     def test_rule_catalog_sync_with_code_and_readme(self) -> None:
         """Every rule ID in code and README must exist in RULE_CATALOG with consistent naming."""
         catalog_ids = {rid for rid, _, _ in cm.RULE_CATALOG}

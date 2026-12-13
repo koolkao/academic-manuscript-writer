@@ -177,6 +177,9 @@ RULE_CATALOG: list[tuple[str, str, str]] = [
     ("STY-06", "WARN", "[--style] Acronym defined multiple times in body prose"),
     ("STY-07", "WARN", "[--style] Repeated acronym used without definition"),
     ("STY-08", "WARN", "[--style] Causal verb in observational study Results/Discussion"),
+    ("STY-09", "WARN", "[--style] Promotional hype/priority label ('novel', 'SOTA', 'state-of-the-art', 'unprecedented')"),
+    ("STY-10", "WARN", "[--style] Adversarial prior-work framing ('unlike X, we...')"),
+    ("STY-11", "WARN", "[--style] Condescending or evaluative method label ('naive', 'toy', 'unfaithful')"),
 ]
 
 RULE_ID_RE = re.compile(r"^[A-Z]{2,3}-\d{2}$")
@@ -196,6 +199,9 @@ STRUCTURAL_TELL_PATTERNS = [
     ("STY-02", re.compile(r"\breaders\s+should\s+(?:note|bear\s+in\s+mind|interpret)\b", re.I), "reading instruction"),
     ("STY-03", re.compile(r"\bthere\s+are\s+(?:two|three|four|five|six|\d+)\s+(?:key|main|major|primary|notable|important)\s+(?:limitations|advantages|contributions|findings|reasons|factors)\b", re.I), "counted preface"),
     ("STY-04", re.compile(r"\bour\s+most\s+(?:important|informative|compelling|striking|consequential)\s+(?:finding|result)\b", re.I), "self-ranking of own results"),
+    ("STY-09", re.compile(r"\b(?:novel|state[-\s]of[-\s]the[-\s]art|SOTA|unprecedented)\b", re.I), "promotional hype/priority label (state the technical difference against a named comparator instead)"),
+    ("STY-10", re.compile(r"\bunlike\s+[^.,;\n]{1,60},\s*we\b", re.I), "adversarial prior-work framing ('unlike X, we...' — credit prior work first and state what this work adds)"),
+    ("STY-11", re.compile(r"\b(?:naive\s+(?:method|estimator|baseline|approach|model|analysis|implementation|classifier)s?|toy\s+(?:dataset|simulation|cell|example|run|model|problem)s?|unfaithful(?:ness)?)\b", re.I), "condescending or evaluative label (use a neutral descriptive name instead)"),
 ]
 
 # Non-US / dated spellings (LNG-01). Exact words map to a US form; stems get a generic hint.

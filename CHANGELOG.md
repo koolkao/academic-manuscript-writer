@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.5.0 (2026-12-13) — Bold framing with exact evidence, respectful prior-work craft, and short-form companions
+
+- **Expanded meaning locks & anti-drift rules (`SKILL.md`, `references/humanizer-handoff.md`):**
+  preserves conditional mood (`would be` ≠ `became`), status/proxy words (`planned`, `pending`,
+  `surrogate`, release state), quantifiers (`all`, `every`, `essentially`, `removed`), range scopes,
+  count baselines, outward-rounded bounds (`at least`, `at most`), two-tier (unconditional vs.
+  assumption-bound) claims, prespecified vs. post hoc separation, hard word caps (including after
+  additions), author-locked verbatim spans, protected signature motifs, and reverting densely drifted
+  rewrites rather than patching symptoms.
+- **Framing & prior-work generosity (`references/story-and-framing.md`, `references/section-craft.md`):**
+  open with the reader's world and scientific task; credit established work first and pinpoint what
+  is added; avoid `"unlike X, we…"`, `"X fails"`, pointed ratios against named papers, and
+  condescending labels (`naive`, `toy`, `unfaithful`); require named comparators instead of hype;
+  keep single-thesis scope, cross-field bridges, proportional process/bookkeeping, and first-read
+  method-centered titles without caveats.
+- **Summary-sentence, terminology, & technical-depth craft (`references/section-craft.md`,
+  `references/figure-strategy.md`):** name exact quantities and units on counts, put condition before
+  result where clearer, keep theorem tags/internal codes/parenthetical caveat lists out of summaries,
+  define specialized standard terms for the target audience before first use, preserve full
+  statistical/methodological depth, add interpretation guardrails where metrics can be misread,
+  report self-contradictory guidelines side by side, prefer foundational citations, and use prose
+  `p-value` notation alongside venue house style.
+- **Build, don't concede & five-pass pre-handoff sweep (`SKILL.md`,
+  `references/revision-and-rebuttal.md`, `references/adversarial-review.md`):** propose closing
+  addressable gaps while drafting before writing them off as limitations, report unfavorable
+  registered results beside favorable ones, and run a five-pass pre-handoff check (definitions,
+  coined terms/codes/labels, summary sentences, claim-to-source fidelity, citation/prior-work hygiene).
+- **Companion copy guidance (`references/section-craft.md` §4a):** concise rules for cover letters,
+  academic outreach emails, talk descriptions, conference abstracts, learning objectives, compressed
+  bios, and lay/spoken summaries.
+- **Checker `--style` lints `STY-09`–`STY-11` (`scripts/check_manuscript.py`):** optional warnings
+  for promotional hype (`novel`, `SOTA`, `state-of-the-art`, `unprecedented`), adversarial
+  `"unlike X, we…"` framing, and condescending method labels (`naive`, `toy`, `unfaithful`), with
+  unit tests in `tests/test_check_manuscript.py`.
+
 ## 0.4.0 (2026-12-05) — Headline figure and plain US English
 
 - **Plain, modern US English:** new hard rule in `SKILL.md` and `references/section-craft.md` §3a —

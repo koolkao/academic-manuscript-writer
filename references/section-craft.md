@@ -8,15 +8,15 @@ cliché catalogs and voice matching to `academic-humanizer`.
 
 | Section | Core job | Common failure to avoid |
 |---|---|---|
-| **Title** | Make contribution and design/scope identifiable in one scannable phrase. Offer 2–3 options when framing a new paper. | Clever pun with no information; universal claim from one cohort or architecture. |
-| **Abstract** *(or *Nature* **Summary**)* | Compress context → gap → approach → key quantitative results (exact `n`, uncertainty, comparator) → bounded meaning. Every number matches Results/Tables verbatim. | Vague promises; stale numbers after table edits; exceeding journal word limit. |
+| **Title** | Make contribution and design/scope identifiable on first reading. For methods or platform papers, lead with the method category and its defining properties, with the worked example or application second (or a short literally-true motif + plain subtitle naming the setting). Offer 2–3 options when framing a new paper. | Ambiguous shorthand, puns, caveats in the title, or universal claim from one cohort or architecture. |
+| **Abstract** *(or *Nature* **Summary**)* | Open with the reader's world and scientific task → known phenomenon & gap → approach (methods papers enumerate components `(i)–(iv)`, state what is standard vs. added, and name numerical methods/reference codes where applicable) → plain cause-and-effect results (quantity named, condition first where clearer, units on counts, baselines paired, prespecified vs. post hoc separated) → bounded actionable close naming who should act (methods papers may close with clearly labeled future scope where venue style permits). Default to conventional IMRaD headings (`Background / Methods / Results / Conclusions`) where allowed. Every number matches Results/Tables verbatim. | Leading with technical machinery; process/preregistration/review-loop detail in the abstract; theorem tags, internal codes, or parenthetical caveat lists; stale numbers; exceeding journal word limit. |
 | **Key Points / Highlights** *(when venue requires)* | JAMA-style **Question / Findings / Meaning** (≤ 100 words) or 3–5 bullet Highlights (≤ 85 chars each) stating concrete, bounded takeaways. | Copying Abstract verbatim; overstating group means or subgroup findings. |
-| **Introduction** | Consequential problem → specific unresolved gap → what this study did and contributes → stakes (typically 3–5 tight paragraphs). | Textbook lit-review dump; uncited background statistics; hiding contribution until paragraph 7. |
-| **Methods** | Explain *what* was done and *why* key design choices protect validity (design/cohort/splits → exposures or method → outcomes/metrics → statistical/validation plan → sensitivity checks). | Missing time-zero/eligibility flow; outcome-conditioned eligibility; unstated metric definitions. |
-| **Results** | Answer questions in logical reader order. State finding first, point to Figure/Table, give effect sizes + uncertainty + `n`, and bridge cleanly. | Lab chronology; reciting every table cell; sneaking unsupported mechanism speculation into Results. |
-| **Discussion** | Paragraph 1: main advance and meaning first. Next: reconcile with prior literature, bound mechanism honestly, field-calibrated limitations (e.g., STROBE item 19 for clinical cohorts ~20–35%; concise bounded caveats for computational papers ~10–25%), concrete implications. | Opening with Intro recap; treating null CI as "no effect"; either under-disclosing clinical biases or writing defensive filler. |
+| **Introduction** | Consequential problem in the reader's world → specific unresolved gap (crediting established work first) → define specialized standard terms for the actual audience before first use (optionally via a brief *"Terms used in this paper"* passage with plain definitions, analogies, and foundational citations) → what this study did and contributes → stakes (typically 3–5 tight paragraphs). | Textbook lit-review dump; uncited background statistics; hiding contribution until paragraph 7; assuming applied readers know specialized jargon without defining it. |
+| **Methods** | Explain *what* was done and *why* key design choices protect validity (design/cohort/splits → exposures or method → outcomes/metrics → statistical/validation plan → sensitivity checks). Keep full statistical and methodological depth (assumptions, nuisance handling, multiplicity, numerical solvers, reference codes) and explain it clearly rather than trimming it out. | Missing time-zero/eligibility flow; outcome-conditioned eligibility; unstated metric definitions; dumbing down assumptions or multiplicity for a general audience. |
+| **Results** | Answer questions in logical reader order. State finding first, point to Figure/Table, give effect sizes + uncertainty + `n` + baselines, keep prespecified and post hoc results clearly separated, and bridge cleanly. | Lab chronology; reciting every table cell; sneaking unsupported mechanism speculation into Results; dropping unfavorable registered results. |
+| **Discussion** | Paragraph 1: main advance and meaning first (who should change what they do, and why). Next: reconcile generously with prior literature, bound mechanism honestly (two-tier wording where assumptions apply; interpretation guardrails where a metric can be misread), field-calibrated limitations (proposing work to close addressable gaps while drafting; keeping real structural caveats concise), concrete real-world scenarios and implications. | Opening with Intro recap; treating null CI as "no effect"; adversarial "unlike X, we…" framing; conceding fixable gaps while still drafting; defensive filler. |
 | **Declarations** | Required venue blocks under **separate, lock-safe headings**: **Ethics Approval**, **Trial/Protocol Registration** (if applicable), **Data Availability**, **Code Availability**, **Funding**, **Conflicts of Interest**, **AI-Use Disclosure** (ICMJE). | Merging `Data and Code Availability` or omitting declarations (breaks `academic-humanizer` section locking). |
-| **Cover Letter** *(when requested)* | 3–4 crisp paragraphs: (1) title, type, one-sentence advance; (2) why it fits *this* journal's readership now; (3) rigor highlights; (4) confirmations (exclusivity, ethics, COI, author approval). | Pasting the Abstract verbatim; overselling impact. |
+| **Cover Letter** *(when requested)* | 3–4 crisp paragraphs: concrete credentials/context without hedging; lead with the project and why it fits *this* readership (never explain the journal's own mission back to the editor); plain problem + scannable contribution list; rigor highlights; required confirmations. See §4a for outreach emails and short-form public copy. | Pasting the Abstract verbatim; overselling impact; cramming granular results into the letter instead of the manuscript. |
 
 ## 2. Venue house style (explicit step in `draft` mode)
 
@@ -45,10 +45,26 @@ When a target venue is named, apply its house conventions from the start and rec
 - **Plain, modern US English (see §3a).**
 - **Structural-not-prose mirroring (self-plagiarism guard):** Mirror section organization and
   paragraph jobs from reference papers — never reuse phrasing or literature-review prose verbatim.
-- **Cite every factual background claim:** Never write uncited background statistics ("roughly one
-  in four patients", "prior studies reported mixed results") without a verified citekey from the
-  project's reference library — if missing, flag it in `revision-notes.md` (or with the project's
-  `[PENDING: ...]` convention) rather than fabricating a citekey.
+- **Cite foundational sources; cite every factual background claim:** Prefer foundational textbooks
+  and classic primary papers the author can personally stand behind; prune bloated or esoteric
+  references unless they supply a unique statement, method, or counterexample. Never write uncited
+  background statistics ("roughly one in four patients", "prior studies reported mixed results")
+  without a verified citekey from the project's reference library — if missing, flag it in
+  `revision-notes.md` (or with the project's `[PENDING: ...]` convention) rather than fabricating a
+  citekey.
+- **Two-tier claims, ambiguity, and interpretation guardrails:**
+  - Keep **two-tier wording**: state what holds unconditionally and, separately, what holds only under
+    a stated, checked assumption — never merge them into one unconditional claim.
+  - Keep `"at least"` / `"at most"` when a number was rounded outward; if the data cannot rank two
+    methods, report `"undetermined"` with the bound rather than ranking them anyway.
+  - When an official guideline or authoritative source contradicts itself, report every reasonable
+    reading side by side rather than silently picking one.
+  - Add one plain **interpretation guardrail** sentence whenever a result invites an inverted
+    reading (e.g., a wider upper limit is not evidence *for* the signal).
+- **Word-budget discipline:** Stated word limits are hard caps, including after adding a new
+  passage. When trimming to budget, cut repeated numbers, redundant caveats, secondary clauses, and
+  duplicated statistics first — never merge distinct claims, drop qualifiers, or delete an author's
+  protected signature motif.
 
 ## 3a. Plain, modern US English
 
@@ -84,23 +100,82 @@ the field can follow each sentence on the first read:
    | explain, clarify | elucidate |
    | improve, reduce | ameliorate |
 
-4. **One idea per sentence.** Put the actor first when it matters (*"We excluded 212 patients"*),
-   keep subject and verb close, and break a sentence that needs two semicolons into two sentences.
+4. **One idea per sentence; concrete referents.** Put the actor first when it matters (*"We
+   excluded 212 patients"*), keep subject and verb close, replace vague demonstratives (*"that
+   relationship"*) with the concrete referent when clearer, and break a sentence that needs two
+   semicolons into two sentences. Slightly longer prose is better than dense jargon compression.
+5. **Clean summary sentences (Abstracts, topic sentences, captions).** Name the exact measured
+   quantity (*"coverage averages"*, not *"averages"*), include units on counts, put the condition or
+   scope before the result where it clarifies meaning (*"Over X ∈ [10, 50], coverage drops to Y"*),
+   and keep theorem tags, scale shorthand, internal codes, and repeated parenthetical caveats out of
+   summaries (state each caveat once, in its proper section).
+6. **Define standard terms before use; no coined terms, internal codes, or opaque aphorisms.** Never
+   invent terminology or leak internal project/job/run codes into reader-facing prose. Define
+   specialized standard terms for the actual target audience before first use. Keep a punchy motif
+   only when it is literally true and self-explanatory — never use clever aphorisms that need
+   decoding.
+7. **Prose `p-value` convention.** In running prose, write `p-value` rather than a bare `p`; in
+   parenthetical statistics, follow venue house style (e.g., `P < .001` in AMA, `p = 0.04` in
+   general/APA style).
 
 Read each paragraph aloud once: a word you would not say to a colleague at a conference gets
 replaced with the word you would say.
 
-## 4. Four structural AI-draft tells to eliminate while drafting
+## 4. Structural AI-draft tells to eliminate while drafting
 
 1. **No reading instructions** (*"should be interpreted with caution"*, *"readers should bear in
    mind"*). State the concrete boundary as a scientific fact.
 2. **No counted prefaces** (*"There are three key limitations"*). State the points directly.
 3. **No self-ranking your own results** (*"Our most informative finding is…"*). Let placement and
    effect size carry weight.
-4. **Length follows importance, not defensiveness.** Minor caveats get 1–2 sentences.
+4. **Length follows importance, not defensiveness.** Minor caveats get 1–2 sentences. Process and
+   bookkeeping (preregistration machinery, deviations) stay proportional, with details in the
+   Supplement/Appendix.
+5. **No hedge adverbs on evidence-supported comparisons.** Cut softening adverbs (*"commonly"*,
+   *"typically"*) when the supplied evidence supports the direct comparative statement against named
+   tools; if the evidence does not support it, flag the gap instead of hedging.
+6. **Newcomer-reader rule.** Never put internal project history, agent/review loops, internal codes,
+   or *"was X, now Y"* draft chronicles in reader-facing prose.
+7. **Respectful prior-work framing and neutral labels.** Credit established work first. Avoid
+   adversarial framing (*"unlike X, we…"*), sweeping verbs (*"X fails"*), pointed ratios against
+   named papers, and condescending or evaluative labels (*"naive"*, *"toy"*, *"unfaithful"*, generic
+   *"comparator"*) — use neutral, descriptive method names instead.
 
 Keep field-appropriate **organizational signposting** (*"We next tested…", "To assess
 immortal-time bias, we…"*) and natural **first-person plural ("we")**.
+
+## 4a. Cover letters, academic outreach, talk/conference copy, and lay summaries
+
+When drafting companion documents around a manuscript, scale the register and detail to the format
+while preserving factual accuracy:
+
+- **Cover letters and academic outreach emails:**
+  - Open with concrete credentials directly, without hedging (*specialty, degree, plain list of
+    fields*).
+  - Lead with the project and why it fits — never describe the recipient's own journal or research
+    center back to them.
+  - State the problem in one plain sentence, then present parallel contributions as a scannable
+    numbered list rather than a dense semicolon sentence.
+  - Keep granular numerical results in the attached abstract or manuscript; the email states who you
+    are, what you did, and what you are asking for.
+  - Prefer a low-pressure, guidance-seeking ask when reaching out to outside-field colleagues, give
+    generous credit to what is standard in their field, and be candid in plain words about
+    cross-field boundaries or AI assistance where relevant.
+- **Talk descriptions, conference abstracts, learning objectives, and bios (short-form public copy):**
+  - Academic does not mean dry: open on a concrete clinical or scientific moment, use vivid plain
+    verbs oriented to the audience's experience, and avoid hype words.
+  - Scale validation detail to the word budget, and cut boilerplate disclaimers and self-labels
+    (submission-form disclosures belong on the form; one plain line such as *"Every image shown is
+    simulated"* replaces a disclaimer paragraph).
+  - Write learning objectives with the general method first and the worked example second, using one
+    imperative verb plus a colon list of concrete steps.
+  - Compress bios to essential credentials and concrete fields.
+- **Lay and spoken summaries:**
+  - Say percentages (*"38.4 percent"*) rather than proportions; compute at full precision and round
+    only for display.
+  - Preserve `"at least"` and `"at most"` when a bound was rounded outward.
+  - Define each term before using it, bridge parts with clear segues, pair technical steps with
+    plain analogies, and state practical significance and real-world uses clearly.
 
 ## 5. Optional: Markdown → `.docx` + Zotero assembly workflow (no Pandoc)
 

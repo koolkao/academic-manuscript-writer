@@ -1,6 +1,6 @@
 ---
 name: academic-manuscript-writer
-version: 0.4.0
+version: 0.5.0
 description: |
   Use when framing, planning, structuring, drafting, visually designing, adversarially red-teaming,
   or responding to peer review for an academic or scientific manuscript (clinical, biomedical,
@@ -43,10 +43,15 @@ Apply top-down. A lower priority never overrides a higher one.
   supplied files or user inputs. Recompute arithmetic or derived checks (counts, percentages,
   E-values, ratios) strictly to verify claims and report discrepancies in review notes — never
   insert newly computed numbers into manuscript prose. Mark unrun analyses `pending-author-data`.
-- **Preserve meaning locks.** Follow all meaning locks in `academic-humanizer/SKILL.md`. Three
-  restated here because they matter most while drafting: association is not causation; a confidence
-  interval crossing null is not "no effect", "recovered similarly", or a "trend"; planned work is
-  not completed work (`references/humanizer-handoff.md`).
+- **Preserve meaning locks.** Follow all meaning locks in `academic-humanizer/SKILL.md`. Key locks
+  while drafting: association is not causation; a confidence interval crossing null is not "no
+  effect", "recovered similarly", or a "trend"; planned work is not completed work; conditionals keep
+  their mood (`would be` never becomes `became`); status and proxy words (`planned`, `pending`,
+  `surrogate`, release state) stay intact; quantifiers (`all`, `every`, `essentially`, `removed`),
+  range scopes, count baselines, outward-rounded bounds (`at least`, `at most`), and prespecified vs.
+  post hoc splits stay exact; stated word limits are hard caps (including after additions). Never
+  invent specifics; if a rewrite introduces dense fidelity drift, **revert and reapply cleanly**
+  rather than patching symptoms (`references/humanizer-handoff.md`).
 - **Source depth before verdict.** Never finalize a story diagnosis, restructure, or adversarial
   review from a title or abstract alone. If full methods/results are absent, list what was
   inspected and label the read provisional (`references/story-and-framing.md`).
@@ -58,17 +63,26 @@ Apply top-down. A lower priority never overrides a higher one.
   findings, so a reader gets the take-home message at a glance. Offer three distinct concepts;
   the author chooses the concept and where it goes (Figure 1, graphical abstract, or visual
   abstract only under tight display caps) (`references/figure-strategy.md` §3).
-- **Field-calibrated limitations.** Keep internal critique exhaustive. In published prose, follow
-  field norms (e.g., STROBE item 19 full limitations paragraph for clinical cohorts, ~20–35% of
-  Discussion; concise bounded caveats for computational papers, ~10–25%) without defensive filler
-  (`references/revision-and-rebuttal.md`).
+- **Field-calibrated limitations — build, don't concede.** Keep internal critique exhaustive. While
+  a manuscript is in progress, propose closing addressable gaps with work (Rung 5–6) before writing
+  them off as permanent limitations. In published prose, follow field norms (e.g., STROBE item 19
+  full limitations paragraph for clinical cohorts, ~20–35% of Discussion; concise bounded caveats for
+  computational papers, ~10–25%) without defensive filler, and always report registered/prespecified
+  unfavorable results beside favorable ones (`references/revision-and-rebuttal.md`).
 - **No structural AI-draft tells.** Cut reading instructions ("interpreted with caution"), counted
-  prefaces ("there are three limitations"), and self-rankings ("our most important finding is").
-  Keep natural signposting and "we" (`references/section-craft.md`).
+  prefaces ("there are three limitations"), self-rankings ("our most important finding is"), hedge
+  adverbs on evidence-supported comparisons ("commonly", "typically"), newcomer-unfriendly project
+  history or internal codes ("was X, now Y", job/block IDs), and dismissive prior-work framing
+  ("unlike X, we…", "X fails", condescending labels like "naive" or "toy"). Keep natural signposting
+  and "we" (`references/section-craft.md`).
 - **Plain, modern US English.** Draft in US spelling (*randomization*, *program*, *analyze*,
   *pediatric*), name each concept with the standard term the field uses (*pain condition*,
-  *inclusion criteria*, *follow-up*), and choose the simplest accurate word (*use*, *before*,
-  *while*, *among*). Complex ideas need simple words (`references/section-craft.md` §3a).
+  *inclusion criteria*, *follow-up*), define standard terms for the target audience before first use,
+  and choose the simplest accurate word (*use*, *before*, *while*, *among*). Complex ideas need
+  simple words — never trim methodological or statistical depth (`references/section-craft.md` §3a).
+- **Author-locked verbatim text.** When the author supplies text marked to use verbatim, copy it
+  untouched — no rewording, humanizing, or silent correction. Report any factual conflict separately
+  in `revision-notes.md`.
 - **Sweep, don't patch.** When a number, figure, table, or claim changes, sweep Title, Abstract,
   Key Points, Intro, Results, Discussion, Captions, and Response Letter together
   (`references/revision-and-rebuttal.md`).

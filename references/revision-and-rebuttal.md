@@ -6,6 +6,11 @@ Present completed scientific work positively and accurately — neither apologet
 
 - **Keep internal diagnosis more exhaustive than published prose.** Capture every secondary caveat
   and future direction in `adversarial-review.md` or `revision-notes.md`.
+- **Build, don't concede (while drafting).** While a manuscript is still in progress, propose
+  closing an addressable gap with work (Rung 5–6) before writing it off as a permanent limitation.
+  Keep only genuine structural or design limitations, stated once and plainly. Always report
+  registered/prespecified unfavorable results alongside favorable ones — never drop only the
+  unfavorable results.
 - **Calibrate published limitations to field norms:**
   - *Clinical / epidemiological studies (STROBE item 19, CONSORT, TRIPOD+AI):* Include a full,
     direct limitations paragraph addressing sources of bias, imprecision, and direction/magnitude of
@@ -82,5 +87,20 @@ response-letter promise changes:
    - Intro objective ↔ Results headline values ↔ Discussion ¶1 ↔ Conclusion
    - Every Figure & Table caption ↔ body text discussion ↔ Supplement pointers
    - Revised manuscript ↔ `response-letter.md` quotes and locators (if responding to reviews)
-3. **Report honestly** in `revision-notes.md` (or `STATUS.md`) what was checked automatically, what
+3. **Five-pass pre-handoff quality check** (before handing off to `academic-humanizer` or
+   submission):
+   1. *Terms defined before first use* for the actual target audience (glossary or inline definitions
+      + foundational citations where needed).
+   2. *Coined terms, internal codes, & labels scan:* zero invented labels, internal job/run/block
+      codes, opaque aphorisms, condescending method names (`naive`, `toy`, `unfaithful`), or
+      newcomer-unfriendly project history.
+   3. *Summary-sentence pass* (Abstract, topic sentences, captions): measured quantity named, units
+      on counts, condition first where clearer, no theorem tags or repeated parenthetical caveats.
+   4. *Claim-to-source fidelity pass:* every quantifier, conditional, status word, range scope, count
+      baseline, outward-rounded bound (`at least`/`at most`), two-tier claim, and prespecified vs.
+      post hoc split matches its source; interpretation guardrails present where needed; word
+      budgets respected with signature motifs preserved.
+   5. *Citation & prior-work pass:* citations are foundational or uniquely required; prior work is
+      credited generously without `"unlike X, we…"` or `"X fails"`.
+4. **Report honestly** in `revision-notes.md` (or `STATUS.md`) what was checked automatically, what
    was checked semantically, and what still awaits author action.

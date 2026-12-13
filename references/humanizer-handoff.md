@@ -1,6 +1,6 @@
 # Handoff contract with `academic-humanizer`
 
-Grounded in `koolkao/academic-humanizer` v0.2.0 (commit `53777babda5b`, 2026-11-16).
+Grounded in `koolkao/academic-humanizer` v0.4.0.
 
 ## 1. Division of labor and filename workflows
 
@@ -69,18 +69,24 @@ variants (`Data and Code Availability`, `Data Sharing`, `IRB Statement`, `Financ
 
 ## 4. Meaning locks (pointer + high-frequency drafting reminders)
 
-Follow all meaning locks defined in `academic-humanizer/SKILL.md` (causal vs. associational
-language, certainty, null-result discipline, planned vs. completed work, modality, dropped
-conditions, scope widening, precision, effect direction, and formal theorem/estimator assumptions)
-alongside `preservation_check.py`'s token/declaration locks. Three restated here because they
-matter most while drafting:
+Follow all meaning locks defined in `academic-humanizer/SKILL.md` alongside
+`preservation_check.py`'s token/declaration locks. High-frequency locks while drafting:
 
 1. **Association vs. causation:** Never turn observational association (`associated with`,
    `linked to`) into causal verbs (`causes`, `drives`, `improves`, `reduces`, `yields`).
 2. **Null-result discipline:** Never turn a confidence interval crossing null or `no evidence of
    difference` into `no effect`, `recovered similarly`, or `trended toward benefit`.
-3. **Planned vs. completed work:** Never turn future/proposed analyses (`will`, `plan to`) into
-   completed claims (`we tested`, `we added`).
+3. **Planned vs. completed work & status words:** Never turn future/proposed analyses (`will`,
+   `plan to`) into completed claims, and preserve status/proxy words (`planned`, `pending`,
+   `surrogate`, release state) verbatim.
+4. **Conditionals, quantifiers, bounds, & splits:** Keep conditional mood (`would be` never becomes
+   `became`), check every quantifier (`all`, `every`, `essentially`, `removed`) against source
+   numbers, keep range scopes, count baselines, outward-rounded bound directions (`at least`,
+   `at most`), two-tier (unconditional vs. assumption-bound) wording, and prespecified vs. post hoc
+   separation intact.
+5. **Hard word caps & revert-don't-patch:** Treat stated word limits as hard caps (including after
+   additions), protect signature motifs and author-locked verbatim spans, and revert densely drifted
+   rewrites rather than patching symptoms.
 
 ## 5. Handoff artifacts
 
@@ -98,6 +104,8 @@ matter most while drafting:
 - **Target venue & house style:** `<e.g., JAMA Network Open — AMA style (P < .001, percentage points, ≥, −)>`
 - **Spelling & register:** `US English; plain words; standard field terms (see protect file)`
 - **Locked one-sentence thesis:** `<exact contribution sentence>`
+- **Protected signature motif / key phrasing:** `<literally-true motif to preserve under word cuts, or None>`
+- **Author-locked verbatim spans (do not edit):** `<section/quote locators marked verbatim by author, or None>`
 - **Protected claim boundaries:**
   - `<e.g., Observational cohort: preserve "associated with"; never upgrade to causal verbs>`
   - `<e.g., Null subgroup CI crosses zero: never rewrite as "no effect" or "recovered similarly">`

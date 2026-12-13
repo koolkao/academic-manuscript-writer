@@ -28,10 +28,15 @@ narrative**:
 2. **The standalone caption test.** Read only the figure titles, panel layouts, and captions in
    sequence (`Fig. 1 → Fig. 2 → … → Fig. K`). A field reader should grasp the study design, main
    finding, key robustness check, and boundary condition without opening the Results prose.
-3. **First sentence = finding, not topic.**
+3. **First sentence = finding, not topic — and keep panel/summary text succinct.**
    - Weak: *"Figure 2. Subgroup analysis of 12-month PROMIS scores."*
    - Strong: *"Figure 2. Early rehabilitation (<6 weeks) is associated with larger 12-month physical
      function gains predominantly among patients with baseline neuropathic pain."*
+   - Give each panel or figure section **one bold conclusion line** and cut redundant explanatory
+     text hard. Apply the summary-sentence craft rules (`references/section-craft.md` §3a): name the
+     exact measured quantity, put units on counts, lead with the condition/scope where clearer, and
+     keep theorem tags, internal project codes, and repeated caveats out of captions and on-figure
+     annotations.
 4. **Main text vs. Supplement allocation:**
    - **Main text:** cohort/workflow clarity (when non-obvious), primary endpoint/result, decisive
      control/ablation/sensitivity test, and key mechanism or subgroup boundary.

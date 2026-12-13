@@ -119,17 +119,35 @@ Apply this **general 7-step per-claim attack procedure** to every headline claim
 - Read only Figures + Captions in sequence: where does comprehension break?
 - Do `[conceptual schematic]` elements ever masquerade as `[measured data]` or imply prospective
   clinical utility from retrospective/in silico data?
+- Are specialized standard terms defined for the actual target audience before first use?
+- Do any coined terms, internal project/job codes, opaque aphorisms, condescending method labels
+  (`naive`, `toy`, `unfaithful`), or newcomer-unfriendly project-history passages survive in
+  reader-facing prose?
+- Do summary sentences (Abstract, topic sentences, captions) parse on first reading — naming the
+  measured quantity, giving units on counts, putting condition before result where clearer, and
+  omitting theorem tags and repeated parenthetical caveats?
 - Where do uncited background statistics, opaque acronyms, or lab chronology erode trust?
-- Are limitations proportionate to the study design and field norms?
+- Are limitations proportionate to the study design and field norms, and do they respect prior work
+  generously without `"unlike X, we…"` or `"X fails"` framing?
 
 ### Lens 4 — Reporting, Ethics & Novelty Gate
 - Are required venue declarations present under lock-safe headings (`Ethics Approval`,
   `Data Availability`, `Code Availability`, `Funding`, `Conflicts of Interest`,
   `AI-Use Disclosure`)?
 - Are core items of the applicable reporting guideline (STROBE, CONSORT, TRIPOD+AI, PRISMA,
-  ARRIVE) satisfied, including protocol/trial registration when claims use `"prespecified"`?
+  ARRIVE) satisfied, including protocol/trial registration when claims use `"prespecified"`, and are
+  unfavorable registered results reported beside favorable ones (with prespecified and post hoc
+  results strictly separated)?
+- **Claim-to-source fidelity:** Do quantifiers (`all`, `every`, `essentially`, `removed`),
+  conditionals (`would be`), status words (`planned`, `pending`, `surrogate`), range scopes,
+  count baselines, two-tier (unconditional vs. assumption-bound) claims, and outward-rounded bounds
+  (`at least`, `at most`) match the evidence exactly? Are interpretation guardrails present where a
+  metric or bound could be misread?
+- **Citation hygiene:** Are references foundational or uniquely needed (no bloated esoteric lists)?
 - **Novelty & priority claims:** Offline agents cannot verify priority against the full literature.
-  Flag every *"first"*, *"novel"*, or *"no prior study"* claim as **`[user-verify]`**.
+  Flag every *"first"*, *"novel"*, *"only"*, *"SOTA"*, *"optimal"* (as self-praise), or *"no prior
+  study"* claim as **`[user-verify]`**, and require a named comparator for any technical-difference
+  claim.
 
 ## 4. Severity rubric and mutually exclusive Submission Verdict
 

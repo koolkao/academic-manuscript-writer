@@ -116,8 +116,9 @@ python3 scripts/check_manuscript.py path/to/manuscript-or-dir \
 - **`--accept RULE_ID`** suppresses exact rule IDs; **`--accept-substring`** suppresses a specific
   message (≥ 8 chars). I/O errors (`IO-*`) are never suppressible, and FATAL review gates
   (`REV-00`, `REV-01`, `REV-02`, `REV-04`, `REV-06`) require explicit `--accept-fatal`.
-- **`--style`** enables optional prose/style hints (`STY-01`–`STY-08`: reading instructions,
-  counted prefaces, self-ranking, short subsections, acronym hygiene, observational causal verbs).
+- **`--style`** enables optional prose/style hints (`STY-01`–`STY-11`: reading instructions,
+  counted prefaces, self-ranking, short subsections, acronym hygiene, observational causal verbs,
+  hype/priority labels, adversarial `"unlike X, we…"` framing, and condescending method labels).
 - **`--list-rules`** prints the full authoritative rule catalog directly from code.
 
 ### Key rules enforced (subset; run `--list-rules` for the complete table)
