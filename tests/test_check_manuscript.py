@@ -24,6 +24,7 @@ def _make_args(**overrides) -> argparse.Namespace:
         accept_file=None,
         accept_fatal=False,
         style=False,
+        skim_path=False,
         plan=None,
         figure_plan=None,
         review=None,
@@ -333,6 +334,53 @@ class TestCheckManuscript(unittest.TestCase):
             style_rep = cm.run_checks(p, _make_args(stage="draft", style=True))
             style_rules = {w.rule for w in style_rep.warns}
             self.assertTrue({"STY-09", "STY-10", "STY-11"} <= style_rules, style_rep.warns)
+
+    def test_skim_path_extract_and_topic_subheader_sty12(self) -> None:
+        """--skim-path extracts Title, Abstract Conclusions, Results subheaders + sentence 1, Discussion open/close; STY-12 flags topic/opaque/question subheaders."""
+        md = (
+            "# Second-Dose Adherence and 12-Month Asthma Relapse in Adults\n\n"
+            "## Abstract\n\n"
+            "**Background** Relapse after acute asthma care is common.\n\n"
+            "**Conclusions** Skipping the second prescribed dose doubled 12-month relapse risk in adults.\n\n"
+            "## Results\n\n"
+            "### Baseline Characteristics\n"
+            "Among 840 adults enrolled across 4 clinics, median age was 46 years.\n\n"
+            "### Skipping the Second Dose Doubles 12-Month Relapse Risk in Adults With Asthma\n"
+            "Among adults who missed dose 2 (n = 210), 12-month relapse occurred in 38.1% versus 18.6% among completers (adjusted RR, 2.05; 95% CI, 1.54–2.73).\n\n"
+            "### Stage 2\n"
+            "Secondary analyses yielded similar estimates.\n\n"
+            "### Why Did Relapse Rise?\n"
+            "Exploratory models tested refill delay.\n\n"
+            "## Discussion\n\n"
+            "In this four-clinic adult cohort, skipping the second prescribed dose doubled 12-month asthma relapse risk.\n\n"
+            "### Limitations\n"
+            "Refill records may miss out-of-network fills.\n\n"
+            "### Conclusions\n"
+            "Confirming completion of the second dose is a concrete target to halve 12-month relapse risk in adults with asthma.\n"
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "paper.md"
+            p.write_text(md, encoding="utf-8")
+            # Default run stays quiet on STY-12 and omits skim-path block
+            default_rep = cm.run_checks(p, _make_args(stage="draft"))
+            self.assertNotIn("STY-12", {w.rule for w in default_rep.warns})
+            self.assertEqual(default_rep.skim_path, [])
+
+            # --skim-path extracts all skim surfaces and flags the 3 weak headings (not the finding heading)
+            sp_rep = cm.run_checks(p, _make_args(stage="draft", skim_path=True))
+            sty12 = [w.msg for w in sp_rep.warns if w.rule == "STY-12"]
+            self.assertEqual(len(sty12), 3, sty12)
+            self.assertTrue(any("Baseline Characteristics" in m for m in sty12))
+            self.assertTrue(any("Stage 2" in m for m in sty12))
+            self.assertTrue(any("Why Did Relapse Rise?" in m for m in sty12))
+            self.assertFalse(any("Skipping the Second Dose" in m for m in sty12))
+
+            formatted = cm.format_report(sp_rep)
+            self.assertIn("## Skim-Path Extract", formatted)
+            self.assertIn("Second-Dose Adherence and 12-Month Asthma Relapse in Adults", formatted)
+            self.assertIn("Skipping the second prescribed dose doubled 12-month relapse risk in adults.", formatted)
+            self.assertIn("Among adults who missed dose 2 (n = 210)", formatted)
+            self.assertIn("Confirming completion of the second dose", formatted)
 
     def test_rule_catalog_sync_with_code_and_readme(self) -> None:
         """Every rule ID in code and README must exist in RULE_CATALOG with consistent naming."""

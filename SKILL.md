@@ -1,6 +1,6 @@
 ---
 name: academic-manuscript-writer
-version: 0.5.0
+version: 0.6.0
 description: |
   Use when framing, planning, structuring, drafting, visually designing, adversarially red-teaming,
   or responding to peer review for an academic or scientific manuscript (clinical, biomedical,
@@ -80,6 +80,14 @@ Apply top-down. A lower priority never overrides a higher one.
   *inclusion criteria*, *follow-up*), define standard terms for the target audience before first use,
   and choose the simplest accurate word (*use*, *before*, *while*, *among*). Complex ideas need
   simple words — never trim methodological or statistical depth (`references/section-craft.md` §3a).
+- **Results subheaders carry the skim path.** Most busy readers skim `Title → Abstract →
+  Introduction → [Methods skipped on first pass] → Results subheaders → Discussion / Conclusions`,
+  so Results subheaders read in sequence must tell the paper's full take-home story. Write each
+  Results subheader as a scope-faithful finding (naming the specific quantity, population/object,
+  and patient or practical impact, never a topic label or directionally misleading adjective), open
+  the first sentence underneath with the anchor number and condition, and align Discussion opening
+  and closing paragraphs with the Abstract's Conclusions. Verify with the **skim-path test**
+  (`references/section-craft.md` §3b).
 - **Author-locked verbatim text.** When the author supplies text marked to use verbatim, copy it
   untouched — no rewording, humanizing, or silent correction. Report any factual conflict separately
   in `revision-notes.md`.
@@ -156,12 +164,15 @@ files.
    the checker (path is relative to this skill directory):
    ```bash
    python3 <skill-dir>/scripts/check_manuscript.py <manuscript-or-project-dir> \
-     [--stage draft|submission] [--bib manuscript-refs.json|zotero.json|references.bib]
+     [--stage draft|submission] [--bib manuscript-refs.json|zotero.json|references.bib] \
+     [--skim-path]
    ```
-   Use `--stage draft` for working drafts with deliberate `[PENDING: ...]` markers and
-   `--stage submission` before submission. Resolve every `FAIL`, or suppress a verified
-   false-positive rule explicitly with `--accept <RULE_ID>` and record the rationale in
-   `revision-notes.md`. Follow with a manual semantic cross-section sweep.
+   Use `--stage draft` for working drafts with deliberate `[PENDING: ...]` markers,
+   `--stage submission` before submission, and `--skim-path` to extract Title, Abstract Conclusions,
+   Results subheaders + opening sentences, and Discussion opening/closing for the skim-path test.
+   Resolve every `FAIL`, or suppress a verified false-positive rule explicitly with
+   `--accept <RULE_ID>` and record the rationale in `revision-notes.md`. Follow with a manual
+   semantic cross-section sweep.
 6. **Hand off to `academic-humanizer` (optional).** Once structure, claims, declarations, and
    figures are stable, pass the manuscript + `protect-terms.txt` + handoff packet
    (`references/humanizer-handoff.md`).

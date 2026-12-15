@@ -13,8 +13,8 @@ cliché catalogs and voice matching to `academic-humanizer`.
 | **Key Points / Highlights** *(when venue requires)* | JAMA-style **Question / Findings / Meaning** (≤ 100 words) or 3–5 bullet Highlights (≤ 85 chars each) stating concrete, bounded takeaways. | Copying Abstract verbatim; overstating group means or subgroup findings. |
 | **Introduction** | Consequential problem in the reader's world → specific unresolved gap (crediting established work first) → define specialized standard terms for the actual audience before first use (optionally via a brief *"Terms used in this paper"* passage with plain definitions, analogies, and foundational citations) → what this study did and contributes → stakes (typically 3–5 tight paragraphs). | Textbook lit-review dump; uncited background statistics; hiding contribution until paragraph 7; assuming applied readers know specialized jargon without defining it. |
 | **Methods** | Explain *what* was done and *why* key design choices protect validity (design/cohort/splits → exposures or method → outcomes/metrics → statistical/validation plan → sensitivity checks). Keep full statistical and methodological depth (assumptions, nuisance handling, multiplicity, numerical solvers, reference codes) and explain it clearly rather than trimming it out. | Missing time-zero/eligibility flow; outcome-conditioned eligibility; unstated metric definitions; dumbing down assumptions or multiplicity for a general audience. |
-| **Results** | Answer questions in logical reader order. State finding first, point to Figure/Table, give effect sizes + uncertainty + `n` + baselines, keep prespecified and post hoc results clearly separated, and bridge cleanly. | Lab chronology; reciting every table cell; sneaking unsupported mechanism speculation into Results; dropping unfavorable registered results. |
-| **Discussion** | Paragraph 1: main advance and meaning first (who should change what they do, and why). Next: reconcile generously with prior literature, bound mechanism honestly (two-tier wording where assumptions apply; interpretation guardrails where a metric can be misread), field-calibrated limitations (proposing work to close addressable gaps while drafting; keeping real structural caveats concise), concrete real-world scenarios and implications. | Opening with Intro recap; treating null CI as "no effect"; adversarial "unlike X, we…" framing; conceding fixable gaps while still drafting; defensive filler. |
+| **Results** | Answer questions in logical reader order. Write Results subheaders as a sequential story of scope-faithful findings (naming the specific quantity and impact, see §3b); open each subheader's first sentence with the key number and condition, point to Figure/Table, give effect sizes + uncertainty + `n` + baselines, keep prespecified and post hoc results clearly separated, and bridge cleanly. | Topic-style or vague subheaders; lab chronology; reciting every table cell; sneaking unsupported mechanism speculation into Results; dropping unfavorable registered results. |
+| **Discussion** | Opening paragraph: restate the main take-home findings plainly (who should change what they do, and why). Next: reconcile generously with prior literature, bound mechanism honestly (two-tier wording where assumptions apply; interpretation guardrails where a metric can be misread), field-calibrated limitations (proposing work to close addressable gaps while drafting; keeping real structural caveats concise), concrete real-world scenarios and implications. Closing paragraph: restate the same bounded findings plainly, matching the Abstract's Conclusions. | Opening with Intro recap; closing paragraph drifting from Abstract Conclusions; treating null CI as "no effect"; adversarial "unlike X, we…" framing; conceding fixable gaps while still drafting; defensive filler. |
 | **Declarations** | Required venue blocks under **separate, lock-safe headings**: **Ethics Approval**, **Trial/Protocol Registration** (if applicable), **Data Availability**, **Code Availability**, **Funding**, **Conflicts of Interest**, **AI-Use Disclosure** (ICMJE). | Merging `Data and Code Availability` or omitting declarations (breaks `academic-humanizer` section locking). |
 | **Cover Letter** *(when requested)* | 3–4 crisp paragraphs: concrete credentials/context without hedging; lead with the project and why it fits *this* readership (never explain the journal's own mission back to the editor); plain problem + scannable contribution list; rigor highlights; required confirmations. See §4a for outreach emails and short-form public copy. | Pasting the Abstract verbatim; overselling impact; cramming granular results into the letter instead of the manuscript. |
 
@@ -40,8 +40,9 @@ When a target venue is named, apply its house conventions from the start and rec
 - **Declarative headings & grounded wording:**
   - Replace subjective praise (*comprehensive, minimal, optimal, seamless, novel*) with mechanism
     descriptions or measured observations.
-  - Use declarative headings (*"Calibration drift under standard pruning"*), never rhetorical
-    questions (*"Why does AUROC fail?"*) or opaque labels (*"Stage 1"*).
+  - Use finding-statement Results subheaders (*"Standard pruning degrades cross-site calibration even
+    when AUROC holds"* — see §3b), never rhetorical questions (*"Why does AUROC fail?"*) or opaque
+    labels (*"Stage 1"*).
 - **Plain, modern US English (see §3a).**
 - **Structural-not-prose mirroring (self-plagiarism guard):** Mirror section organization and
   paragraph jobs from reference papers — never reuse phrasing or literature-review prose verbatim.
@@ -120,6 +121,54 @@ the field can follow each sentence on the first read:
 
 Read each paragraph aloud once: a word you would not say to a colleague at a conference gets
 replaced with the word you would say.
+
+## 3b. Results subheaders and the skim path
+
+Busy clinical and scientific readers — especially in general-medicine (*NEJM*-type) and broad-scope
+journals — rarely read a paper linearly on the first pass. Their actual reading path is:
+
+> **Title → Abstract → Introduction → *(Methods skipped on first pass)* → Results subheaders →
+> Discussion / Conclusions**
+
+For most readers, **the Results subheaders are the Results**. Author and audit them with six rules:
+
+1. **Read in sequence, Results subheaders tell the complete story.** A reader who sees only the
+   Results subheaders in order should be able to state every main take-home finding of the paper.
+2. **State a finding, not a topic label.** Name the specific quantity (which rate, risk, or metric),
+   in whom or under what comparison, and — where relevant — the impact on patients or end-users.
+   - *Bad (topic / vague):* `"Adherence Patterns and Relapse"` or `"Missed Doses Raise the Rate"`
+     *(which rate? in whom? so what?)*
+   - *Good (made-up example):* `"Skipping the Second Dose Doubles 12-Month Relapse Risk in Adults
+     With Asthma"`
+3. **Name the harm or effect direction plainly.** Avoid adjectives that point the wrong way or sound
+   alarming without naming what happens. For example, do not call a screening cutoff *"permissive"*
+   when it harms patients by over-flagging healthy adults for unnecessary procedures, and do not
+   write *"Concerning Shift in Cutoff Behavior"* without naming the shift. State the direction and
+   practical consequence directly (*"Lower Screening Cutoffs Triple Unnecessary Biopsies Without
+   Detecting More Cancers"*).
+4. **Make heading + first sentence quotable as a pair.** The first sentence under each Results
+   subheader delivers the key number and its condition (model, population, denominator, or setting),
+   so the heading and opening sentence can be quoted together accurately without dropping context.
+5. **Stay true to scope inside the subheader.** Carry the essential boundary or condition right in
+   the heading (*"Under Independent Sampling"*, *"In Adults Aged 65 Years or Older"*, *"During the
+   First 6 Months"*) rather than overgeneralizing a subgroup or model-conditional result.
+6. **Close the skim path cleanly in Discussion and Abstract.** The Discussion's opening paragraph
+   and closing paragraph restate the same bounded findings plainly and match the Abstract's
+   Conclusions.
+
+### The Skim-Path Test
+
+Before finalizing a draft or adversarial review, run `scripts/check_manuscript.py <file> --skim-path`
+(or extract manually) to list **only**:
+1. the Title;
+2. the Abstract's Conclusions (or final sentence of an unstructured Summary);
+3. the Results subheaders in order, each paired with its opening sentence; and
+4. the Discussion's opening and closing takeaway sentences.
+
+Ask two questions: *(a)* Does this extracted list alone paint the full picture of the paper's
+take-home points? *(b)* Are any Results subheaders topic-style, vague, directionally misleading,
+overgeneralized, or missing an anchor number and condition in sentence 1? Fix every defect before
+handing off to `academic-humanizer`.
 
 ## 4. Structural AI-draft tells to eliminate while drafting
 

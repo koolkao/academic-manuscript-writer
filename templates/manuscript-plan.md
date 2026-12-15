@@ -55,8 +55,8 @@
 | Abstract | <Structured or Nature-style summary> | C01, C02 | <e.g., 250> | — |
 | Introduction | <Problem → gap → contribution → stakes> | C01 | <e.g., 550> | Fig. 1 (if overview) |
 | Methods | <Design, cohort/model, endpoints, sensitivity plan> | — | <e.g., 900> | Table 1 / Fig. S1 |
-| Results | <Reader-ordered findings + robustness + boundary> | C01, C02 | <e.g., 1,100> | Figs. 1–4, Tables 1–2 |
-| Discussion | <Meaning first → reconciliation → field-calibrated limits → implications> | C01, C02 | <e.g., 900> | — |
+| Results | <Reader-ordered finding-first subheaders (skim path) + anchor first sentences + robustness + boundary> | C01, C02 | <e.g., 1,100> | Figs. 1–4, Tables 1–2 |
+| Discussion | <Opening restates main findings (matching Abstract Conclusions) → reconciliation → field-calibrated limits → closing restates bounded takeaways> | C01, C02 | <e.g., 900> | — |
 
 ## Main Text vs. Supplement Allocation
 

@@ -75,32 +75,41 @@ response-letter promise changes:
 1. **Run `scripts/check_manuscript.py`** (path relative to the skill directory):
    ```bash
    python3 <skill-dir>/scripts/check_manuscript.py <manuscript-or-project-dir> \
-     [--stage draft|submission] [--bib manuscript-refs.json|zotero.json|references.bib]
+     [--stage draft|submission] [--bib manuscript-refs.json|zotero.json|references.bib] \
+     [--skim-path]
    ```
    - Use `--stage draft` on working drafts with deliberate `[PENDING: ...]` markers and
      `--stage submission` before final build/submission.
+   - Pass `--skim-path` to extract Title, Abstract Conclusions, Results subheaders + first
+     sentences, and Discussion opening/closing (and run `STY-12` topic-heading checks).
    - Resolve every `FAIL`, or suppress a verified false-positive rule with `--accept <RULE_ID>`
      and record why in `revision-notes.md`. Pass `--style` only if you also want optional
      prose/acronym/causal-verb lints.
 2. **Manual semantic sweep across every coupled surface:**
-   - Title ↔ Abstract / Summary ↔ Key Points / Highlights ↔ Cover Letter
-   - Intro objective ↔ Results headline values ↔ Discussion ¶1 ↔ Conclusion
+   - Title ↔ Abstract / Summary Conclusions ↔ Key Points / Highlights ↔ Cover Letter
+   - Intro objective ↔ Results subheaders & headline values ↔ Discussion opening & closing paragraphs
    - Every Figure & Table caption ↔ body text discussion ↔ Supplement pointers
    - Revised manuscript ↔ `response-letter.md` quotes and locators (if responding to reviews)
-3. **Five-pass pre-handoff quality check** (before handing off to `academic-humanizer` or
+3. **Six-pass pre-handoff quality check** (before handing off to `academic-humanizer` or
    submission):
-   1. *Terms defined before first use* for the actual target audience (glossary or inline definitions
+   1. *Skim-path pass (`--skim-path`):* list Title, Abstract Conclusions, Results subheaders in order
+      (with each subheader's first sentence), and Discussion opening/closing paragraphs. Confirm the
+      list tells the full take-home story; replace topic-style, vague, directionally misleading, or
+      overgeneralized Results subheaders with scope-faithful finding statements backed by an anchor
+      number and condition in sentence 1, and confirm Discussion opening/closing match Abstract
+      Conclusions.
+   2. *Terms defined before first use* for the actual target audience (glossary or inline definitions
       + foundational citations where needed).
-   2. *Coined terms, internal codes, & labels scan:* zero invented labels, internal job/run/block
+   3. *Coined terms, internal codes, & labels scan:* zero invented labels, internal job/run/block
       codes, opaque aphorisms, condescending method names (`naive`, `toy`, `unfaithful`), or
       newcomer-unfriendly project history.
-   3. *Summary-sentence pass* (Abstract, topic sentences, captions): measured quantity named, units
+   4. *Summary-sentence pass* (Abstract, topic sentences, captions): measured quantity named, units
       on counts, condition first where clearer, no theorem tags or repeated parenthetical caveats.
-   4. *Claim-to-source fidelity pass:* every quantifier, conditional, status word, range scope, count
+   5. *Claim-to-source fidelity pass:* every quantifier, conditional, status word, range scope, count
       baseline, outward-rounded bound (`at least`/`at most`), two-tier claim, and prespecified vs.
       post hoc split matches its source; interpretation guardrails present where needed; word
       budgets respected with signature motifs preserved.
-   5. *Citation & prior-work pass:* citations are foundational or uniquely required; prior work is
+   6. *Citation & prior-work pass:* citations are foundational or uniquely required; prior work is
       credited generously without `"unlike X, we…"` or `"X fails"`.
 4. **Report honestly** in `revision-notes.md` (or `STATUS.md`) what was checked automatically, what
    was checked semantically, and what still awaits author action.

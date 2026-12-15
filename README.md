@@ -107,7 +107,7 @@ python3 scripts/check_manuscript.py path/to/manuscript-or-dir \
   [--stage draft|submission] \
   [--bib manuscript-refs.json|zotero.json|references.bib] \
   [--accept REF-04] [--accept-substring "specific phrase"] [--accept-file accepted.txt] \
-  [--style] [--list-rules]
+  [--style] [--skim-path] [--list-rules]
 ```
 
 - **`--stage draft`** groups deliberate working markers (`[PENDING: ...]`, `TODO`, `TBD`,
@@ -116,9 +116,13 @@ python3 scripts/check_manuscript.py path/to/manuscript-or-dir \
 - **`--accept RULE_ID`** suppresses exact rule IDs; **`--accept-substring`** suppresses a specific
   message (≥ 8 chars). I/O errors (`IO-*`) are never suppressible, and FATAL review gates
   (`REV-00`, `REV-01`, `REV-02`, `REV-04`, `REV-06`) require explicit `--accept-fatal`.
-- **`--style`** enables optional prose/style hints (`STY-01`–`STY-11`: reading instructions,
+- **`--style`** enables optional prose/style hints (`STY-01`–`STY-12`: reading instructions,
   counted prefaces, self-ranking, short subsections, acronym hygiene, observational causal verbs,
-  hype/priority labels, adversarial `"unlike X, we…"` framing, and condescending method labels).
+  hype/priority labels, adversarial `"unlike X, we…"` framing, condescending method labels, and
+  topic/opaque/question-style Results subheaders).
+- **`--skim-path`** prints a `## Skim-Path Extract` (Title, Abstract Conclusions, Results subheaders
+  in order with each opening sentence, and Discussion opening/closing) and runs `STY-12` so you can
+  verify that the skim path alone tells the paper's full take-home story.
 - **`--list-rules`** prints the full authoritative rule catalog directly from code.
 
 ### Key rules enforced (subset; run `--list-rules` for the complete table)
@@ -160,7 +164,7 @@ templates/                manuscript-plan, figure-plan, adversarial-review, revi
 scripts/                  check_manuscript.py (stdlib only; Python 3.9+; .md, .docx, .tex)
 tests/                    unit, regression, rule-sync, CLI, and golden tests
 examples/                 compact worked clinical cohort (AMA) and computational method (Nature style) demonstrations
-evals/                    19 fixture-backed evaluation specs + fixtures/
+evals/                    20 fixture-backed evaluation specs + fixtures/
 docs/                     design notes and pinned source/license review
 ```
 

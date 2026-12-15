@@ -1,6 +1,6 @@
 # Handoff contract with `academic-humanizer`
 
-Grounded in `koolkao/academic-humanizer` v0.4.0.
+Grounded in `koolkao/academic-humanizer` v0.4.1.
 
 ## 1. Division of labor and filename workflows
 
@@ -29,7 +29,7 @@ Two supported filename workflows (adopt whichever the project already uses):
 
 | Responsibility | `academic-manuscript-writer` | `academic-humanizer` |
 |---|---|---|
-| Story spine, section order, figure sequence, central graphic | Owns | Preserves |
+| Story spine, section order, Results subheader skim path, figure sequence, central graphic | Owns | Preserves (flags vague/misleading headings as proposals) |
 | Drafting new sections, Key Points, cover letter, declarations, rebuttals | Owns | Does not draft new content |
 | Pre-submission adversarial review & cross-section consistency (`check_manuscript.py`) | Owns | Single-file token preservation (`preservation_check.py`) |
 | Structural revision preservation check | Runs `preservation_check.py <orig> <structural>` when available | Owns script |
@@ -84,9 +84,10 @@ Follow all meaning locks defined in `academic-humanizer/SKILL.md` alongside
    numbers, keep range scopes, count baselines, outward-rounded bound directions (`at least`,
    `at most`), two-tier (unconditional vs. assumption-bound) wording, and prespecified vs. post hoc
    separation intact.
-5. **Hard word caps & revert-don't-patch:** Treat stated word limits as hard caps (including after
-   additions), protect signature motifs and author-locked verbatim spans, and revert densely drifted
-   rewrites rather than patching symptoms.
+5. **Hard word caps, headings, & revert-don't-patch:** Treat stated word limits as hard caps
+   (including after additions), protect signature motifs, finding-first Results subheaders (with
+   their scope qualifiers and plain harm/effect direction), and author-locked verbatim spans, and
+   revert densely drifted rewrites rather than patching symptoms.
 
 ## 5. Handoff artifacts
 

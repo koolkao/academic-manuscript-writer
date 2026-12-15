@@ -23,7 +23,10 @@ Options:
     --accept-fatal              Explicitly allow --accept on FATAL review gate rules (REV-*).
     --list-rules                Print the authoritative rule-ID catalog as a Markdown table.
     --style                     Enable opt-in prose/style WARNs (acronyms, short subsections,
-                                structural tells, observational causal-verb lint).
+                                structural tells, observational causal-verb lint, topic subheaders).
+    --skim-path                 Print the Skim-Path Extract (Title, Abstract Conclusions, Results
+                                subheaders + opening sentences, Discussion opening/closing) and run
+                                STY-12 topic-subheader checks.
     --bib FILE                  Checked refs JSON, zotero.json wrapper, .bib, or Better BibTeX JSON.
     --plan FILE                 Path to manuscript-plan.md (or project PLAN.md).
     --figure-plan FILE          Path to figure-plan.md.
@@ -180,6 +183,7 @@ RULE_CATALOG: list[tuple[str, str, str]] = [
     ("STY-09", "WARN", "[--style] Promotional hype/priority label ('novel', 'SOTA', 'state-of-the-art', 'unprecedented')"),
     ("STY-10", "WARN", "[--style] Adversarial prior-work framing ('unlike X, we...')"),
     ("STY-11", "WARN", "[--style] Condescending or evaluative method label ('naive', 'toy', 'unfaithful')"),
+    ("STY-12", "WARN", "[--style/--skim-path] Generic, topic-style, opaque, or question-style Results subheader"),
 ]
 
 RULE_ID_RE = re.compile(r"^[A-Z]{2,3}-\d{2}$")
@@ -359,6 +363,7 @@ class Report:
     warns: list[Finding] = field(default_factory=list)
     accepted: list[Finding] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    skim_path: list[str] = field(default_factory=list)
     accept_rules: set[str] = field(default_factory=set)
     accept_substrings: list[str] = field(default_factory=list)
     accept_fatal: bool = False
@@ -1687,6 +1692,174 @@ def check_opt_in_style(
             report.warn("STY-08", label, f"observational design causal verb(s): {', '.join(hits[:6])}" + (f" (+{len(hits)-6} more)" if len(hits) > 6 else ""))
 
 
+_OPAQUE_SUBHEAD_RE = re.compile(
+    r"^(?:stage|part|step|phase|analysis|experiment|result|study|section|task|module)\s+[0-9a-z]+$",
+    re.I,
+)
+_TOPIC_ADJ = (
+    r"(?:primary|secondary|main|additional|supplementary|exploratory|sensitivity|subgroup|"
+    r"post[\s-]hoc|validation|external|internal|ablation|robustness|comparative|overall|clinical)"
+)
+_TOPIC_NOUN = (
+    r"(?:outcome|outcomes|endpoint|endpoints|result|results|finding|findings|"
+    r"analysis|analyses|study|studies|evaluation|comparison|comparisons|performance|checks?|tests?)"
+)
+_TOPIC_PHRASE = (
+    r"(?:(?:baseline|cohort|patient|participant|sample|study|population)\s+"
+    r"(?:characteristics|demographics|flow|balance|overview|description|profile|summary))"
+    rf"|(?:{_TOPIC_ADJ}(?:\s*(?:,|and|&|/)\s*{_TOPIC_ADJ})*\s+{_TOPIC_NOUN})"
+    r"|(?:(?:model|system|algorithm|method|classifier|estimator|predictor)\s+"
+    r"(?:performance|evaluation|comparison|results|accuracy|metrics))"
+    r"|(?:safety|adverse events|tolerability|adherence|retention|follow[\s-]up|mortality|survival|"
+    r"outcomes|endpoints|results|findings|summary|overview|subgroup effects|sensitivity checks)"
+)
+_GENERIC_TOPIC_SUBHEAD_RE = re.compile(
+    rf"^(?:{_TOPIC_PHRASE})(?:\s*(?:,|and|&|/)\s*(?:{_TOPIC_PHRASE}))*$",
+    re.I,
+)
+_CAP_HEADING_RE = re.compile(r"^(?:Figure|Fig\.?|Table)\s+\d+\b", re.I)
+
+
+def _split_sentences(text: str) -> list[str]:
+    clean = re.sub(r"[*_`]", "", text)
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if not clean:
+        return []
+    parts = re.split(
+        r"(?<=[.!?])(?<!\bFig\.)(?<!\bTab\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bal\.)"
+        r"(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\be\.g\.)(?<!\bi\.e\.)\s+(?=[A-Z0-9(\"'“])",
+        clean,
+    )
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _prose_paragraphs(lines: list[tuple[int, str]], fmt: str) -> list[str]:
+    paras: list[str] = []
+    cur: list[str] = []
+    cap_re = re.compile(r"^\s*(?:#{1,4}\s+|\*\*|\*)?(?:Figure|Fig\.?|Table)\s+\d+\s*[:.\-\u2014*]", re.I)
+    in_cap = False
+    for _, raw in lines:
+        s = raw.strip()
+        if not s:
+            if cur:
+                paras.append(" ".join(cur))
+                cur = []
+            in_cap = False
+            continue
+        if fmt != "tex":
+            if cap_re.match(s):
+                in_cap = True
+                continue
+            if in_cap or s.startswith(("|", "![", "---", "***")):
+                continue
+            if s.startswith(">"):
+                s = s.lstrip("> ").strip()
+            if s.startswith(("- ", "* ")):
+                s = s[2:].strip()
+        cur.append(s)
+    if cur:
+        paras.append(" ".join(cur))
+    return paras
+
+
+def _extract_abstract_conclusions(abstract_text: str) -> str:
+    if not abstract_text.strip():
+        return ""
+    conc_re = re.compile(
+        r"(?im)^(?:#{1,5}\s*|\*\*)?(?:Conclusions?(?:\s+and\s+Relevance)?|Meaning)\b(?:\*\*)?\s*[:.\u2014-]?\s*(.*)$"
+    )
+    lines = abstract_text.splitlines()
+    for idx, line in enumerate(lines):
+        m = conc_re.match(line.strip())
+        if not m:
+            continue
+        collected = [m.group(1).strip()] if m.group(1).strip() else []
+        for nxt in lines[idx + 1:]:
+            ns = nxt.strip()
+            if not ns:
+                if collected:
+                    break
+                continue
+            if re.match(r"^(?:#{1,5}\s+|\*\*[A-Z][^*]{2,40}\*\*)", ns):
+                break
+            collected.append(ns)
+        if collected:
+            return re.sub(r"\s+", " ", re.sub(r"[*_`]", "", " ".join(collected))).strip()
+    sents = _split_sentences(abstract_text)
+    return " ".join(sents[-2:]) if len(sents) > 2 else " ".join(sents)
+
+
+def check_skim_path(
+    title_text: str,
+    abstract_text: str,
+    top_level: int,
+    body_secs: list[tuple[str, int, list[tuple[int, str]]]],
+    fmt: str,
+    label: str,
+    report: Report,
+    emit_extract: bool,
+    run_sty12: bool,
+) -> None:
+    """Extract the reader skim path (Title, Abstract Conclusions, Results subheaders + first sentences,
+    Discussion opening/closing) and optionally flag topic/opaque/question Results subheaders (STY-12)."""
+    in_results = False
+    in_discussion = False
+    results_subs: list[tuple[str, str]] = []
+    disc_paras: list[str] = []
+    conc_paras: list[str] = []
+
+    for title, level, body in body_secs:
+        norm = normalize_heading(title).lower()
+        if level == top_level:
+            in_results = norm.startswith("results")
+            in_discussion = norm.startswith("discussion")
+            if norm.startswith("conclusion"):
+                conc_paras.extend(_prose_paragraphs(body, fmt))
+            elif in_discussion:
+                disc_paras.extend(_prose_paragraphs(body, fmt))
+            continue
+
+        if in_results and level == top_level + 1:
+            clean_h = normalize_heading(title).strip()
+            if not clean_h or _CAP_HEADING_RE.match(clean_h):
+                continue
+            paras = _prose_paragraphs(body, fmt)
+            first_sent = _split_sentences(paras[0])[0] if paras and _split_sentences(paras[0]) else "(no opening prose sentence)"
+            results_subs.append((title.strip(), first_sent))
+            if run_sty12:
+                if clean_h.endswith("?"):
+                    report.warn("STY-12", label, f"Results subheader '{title.strip()}' is a question — state the concrete finding instead")
+                elif _OPAQUE_SUBHEAD_RE.match(clean_h):
+                    report.warn("STY-12", label, f"Results subheader '{title.strip()}' is an opaque label — state the concrete finding instead")
+                elif _GENERIC_TOPIC_SUBHEAD_RE.match(clean_h):
+                    report.warn("STY-12", label, f"Results subheader '{title.strip()}' reads as a topic label — state the specific finding, quantity, and scope instead")
+        elif in_discussion and level > top_level:
+            if norm.startswith("conclusion"):
+                conc_paras.extend(_prose_paragraphs(body, fmt))
+            elif "limitation" not in norm:
+                disc_paras.extend(_prose_paragraphs(body, fmt))
+
+    if not emit_extract:
+        return
+
+    out: list[str] = []
+    out.append(f"- **Title:** {title_text.strip() or '(not found)'}")
+    abs_conc = _extract_abstract_conclusions(abstract_text)
+    out.append(f"- **Abstract Conclusions:** {abs_conc or '(not found)'}")
+    if results_subs:
+        out.append("- **Results subheaders (in order):**")
+        for idx, (sh, s1) in enumerate(results_subs, 1):
+            out.append(f"  {idx}. **{sh}** — *First sentence:* {s1}")
+    else:
+        out.append("- **Results subheaders:** (none found under Results)")
+    disc_open = _split_sentences(disc_paras[0])[0] if disc_paras and _split_sentences(disc_paras[0]) else "(not found)"
+    closing_src = conc_paras[-1] if conc_paras else (disc_paras[-1] if len(disc_paras) > 1 else "")
+    disc_close = _split_sentences(closing_src)[0] if closing_src and _split_sentences(closing_src) else "(not found)"
+    out.append(f"- **Discussion opening:** {disc_open}")
+    out.append(f"- **Discussion closing / Conclusions:** {disc_close}")
+    report.skim_path.extend(out)
+
+
 def check_us_spelling(
     body_secs: list[tuple[str, int, list[tuple[int, str]]]],
     front_texts: list[tuple[str, str]],
@@ -2343,6 +2516,12 @@ def run_checks(target: Path, args: argparse.Namespace) -> Report:
         )
         if args.style:
             check_opt_in_style(numbered, body_secs, keypoints_text, abstract_text, fmt, label, plan_meta.is_observational, report)
+        if args.style or getattr(args, "skim_path", False):
+            check_skim_path(
+                title_text, abstract_text, top_level, body_secs, fmt, label, report,
+                emit_extract=bool(getattr(args, "skim_path", False)),
+                run_sty12=True,
+            )
         if "bib" in artifacts:
             if fmt == "docx":
                 report.note(f"Skipped --bib key lookup on .docx ({artifacts['bib'].name}); checking only for unconverted literal [@key] tokens")
@@ -2389,6 +2568,8 @@ def format_report(report: Report) -> str:
     lines.extend([*(f"- [WARN:{w.rule}] {w.where}: {w.msg}" for w in report.warns)] if report.warns else ["- None."])
     if report.accepted:
         lines.extend(["", "## ACCEPTED", *(f"- [ACCEPTED:{a.rule}] {a.where}: {a.msg}" for a in report.accepted)])
+    if report.skim_path:
+        lines.extend(["", "## Skim-Path Extract", *report.skim_path])
     lines.append("")
     return "\n".join(lines)
 
@@ -2402,7 +2583,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--accept-substring", action="append", default=[], help="Message substring to suppress (min 8 chars; repeatable)")
     parser.add_argument("--accept-file", help="File with one accepted rule ID (or 'sub:TEXT') per line")
     parser.add_argument("--accept-fatal", action="store_true", help="Allow --accept on FATAL review gate rules (REV-*)")
-    parser.add_argument("--style", action="store_true", help="Enable opt-in style/acronym/causal-verb warnings")
+    parser.add_argument("--style", action="store_true", help="Enable opt-in style/acronym/causal-verb/subheader warnings")
+    parser.add_argument("--skim-path", action="store_true", help="Print Skim-Path Extract (Title, Abstract Conclusions, Results subheaders + first sentences, Discussion open/close) and check STY-12")
     parser.add_argument("--plan", help="Path to manuscript-plan.md or PLAN.md")
     parser.add_argument("--figure-plan", help="Path to figure-plan.md")
     parser.add_argument("--review", help="Path to adversarial-review.md")

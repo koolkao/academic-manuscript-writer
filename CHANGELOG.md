@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.6.0 (2026-12-15) — Results subheaders and the skim-path test
+
+- **Results subheaders carry the skim path (`SKILL.md`, `references/section-craft.md` §3b,
+  `templates/manuscript-plan.md`):** formalizes how busy general-medicine and general-science
+  readers actually read articles (`Title → Abstract → Introduction → [Methods skipped on first pass]
+  → Results subheaders → Discussion / Conclusions`). Adds six explicit subheader rules:
+  1. Results subheaders read in sequence tell the full take-home story;
+  2. each subheader states a concrete finding (specific quantity, population/object, and patient or
+     practical impact), never a vague topic label;
+  3. harm and effect directions are named plainly without misleading polarity or empty alarmism;
+  4. sentence 1 under each subheader delivers the anchor number and condition so heading + sentence
+     1 are quotable as a pair;
+  5. subheaders carry their key scope boundary rather than overgeneralizing;
+  6. Discussion opening and closing paragraphs restate the same bounded findings plainly and match
+     the Abstract's Conclusions.
+- **Skim-path audit & pre-handoff sweep (`references/adversarial-review.md`,
+  `references/revision-and-rebuttal.md`, `references/humanizer-handoff.md`):** integrates the
+  **skim-path test** into Handling Editor (Lens 1), Busy Field Reader (Lens 3), the expanded
+  six-pass pre-handoff sweep, and the `academic-humanizer` v0.4.1 handoff contract.
+- **Checker `--skim-path` & `STY-12` (`scripts/check_manuscript.py`, `tests/test_check_manuscript.py`,
+  `evals/cases.md`):** adds `--skim-path` to extract Title, Abstract Conclusions, Results subheaders
+  paired with their opening sentences, and Discussion opening/closing; adds opt-in `STY-12`
+  (under `--style` or `--skim-path`) to flag generic topic-style, opaque, or question-style Results
+  subheaders; adds unit test coverage and Eval Case 20.
+
 ## 0.5.0 (2026-12-13) — Bold framing with exact evidence, respectful prior-work craft, and short-form companions
 
 - **Expanded meaning locks & anti-drift rules (`SKILL.md`, `references/humanizer-handoff.md`):**

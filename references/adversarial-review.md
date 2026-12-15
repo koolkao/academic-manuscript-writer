@@ -67,6 +67,9 @@ Task:
 ### Lens 1 — Handling Editor (Desk-Rejection Filter)
 - Can a generalist editor retell the contribution in one sentence from Title, Abstract, and
   Figure 1 alone?
+- **Skim-path test:** List only the Title, Abstract Conclusions, Results subheaders in order, and
+  Discussion opening/closing paragraphs. Do they tell the full take-home story cleanly, and do the
+  Discussion's opening and closing match the Abstract's Conclusions?
 - Does the Introduction establish a consequential gap for *this* venue now?
 - Do Title, Abstract, Key Points, and Conclusions promise more than Results establish?
 - Do main figures and captions carry a coherent standalone story?
@@ -116,6 +119,11 @@ Apply this **general 7-step per-claim attack procedure** to every headline claim
   effects, positive/negative controls, normalization and outlier exclusion criteria.
 
 ### Lens 3 — Busy Field Reader / Practitioner
+- **Results subheaders (skim path):** Flag any Results subheader that is topic-style (*"Primary
+  Outcomes"*, *"Subgroup Analyses"*), vague (*"which rate? in whom? so what?"*), directionally
+  misleading (an adjective whose polarity contradicts the actual harm or direction), or stripped of
+  its key scope condition. Verify that sentence 1 under each Results subheader states the key number
+  and condition (model, population, or setting) so heading + sentence 1 can be quoted accurately.
 - Read only Figures + Captions in sequence: where does comprehension break?
 - Do `[conceptual schematic]` elements ever masquerade as `[measured data]` or imply prospective
   clinical utility from retrospective/in silico data?
