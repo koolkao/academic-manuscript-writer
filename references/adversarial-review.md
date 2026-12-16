@@ -1,5 +1,13 @@
 # Adversarial review protocol
 
+> **Companion skill handoff:** For standalone pre-submission red-teaming, external journal
+> refereeing (`referee`), code-to-Methods auditing (`code-audit`), cross-model confirmation, or
+> multi-round revision verification (`recheck`), prefer the dedicated read-only companion skill
+> [`koolkao/academic-manuscript-review`](https://github.com/koolkao/academic-manuscript-review).
+> Its `adversarial-review.md` output follows the exact `REV-00`–`REV-06` Decision Matrix contract
+> checked by `scripts/check_manuscript.py`. Keep this protocol as the built-in fallback when
+> `academic-manuscript-writer` is installed alone.
+
 Adversarial review catches desk-rejection triggers, methodological flaws, visual-empirical blurs,
 and overclaimed inferences *before* submission — and maps each real vulnerability to the
 lowest-effort defensible fix.

@@ -4,7 +4,11 @@ An agent skill for framing, planning, visually designing, drafting, adversariall
 and revising scientific manuscripts across **Markdown**, **Word (`.docx`)**, and **LaTeX** —
 calibrated for clinical, biomedical, and computational research.
 
-Once structure, claims, declarations, and figures stabilize, it hands off cleanly to
+Once structure, claims, declarations, and figures stabilize, it pairs cleanly with companion skills:
+[`koolkao/academic-manuscript-review`](https://github.com/koolkao/academic-manuscript-review) for
+isolated pre-submission red-teaming, external refereeing, code-to-Methods audits, and multi-round
+rechecks; [`koolkao/academic-figures`](https://github.com/koolkao/academic-figures) for detailed
+figure specs, provenance manifests, and multimodal visual audits; and
 [`koolkao/academic-humanizer`](https://github.com/koolkao/academic-humanizer) for final
 sentence-level AI-tell scrubbing and author-voice matching.
 

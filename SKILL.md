@@ -1,6 +1,6 @@
 ---
 name: academic-manuscript-writer
-version: 0.6.0
+version: 0.6.1
 description: |
   Use when framing, planning, structuring, drafting, visually designing, adversarially red-teaming,
   or responding to peer review for an academic or scientific manuscript (clinical, biomedical,
@@ -154,9 +154,13 @@ files.
    declaration headings. When restructuring an existing manuscript, run `academic-humanizer`'s
    `preservation_check.py <original> <structural>` (when installed) to catch dropped numbers or
    citekeys.
-4. **Run isolated adversarial review (`adversarial-review.md`).** Launch a fresh subagent using the
-   brief template in `references/adversarial-review.md` — passing the manuscript, data/tables/figures,
-   target venue, `references/adversarial-review.md`, and applicable reporting guideline, while
+4. **Run isolated adversarial review (`adversarial-review.md`).** Prefer delegating to the
+   companion **`academic-manuscript-review`** skill (`redteam` mode) in a fresh subagent when
+   installed (it adds Running Technical Memory, blank-sheet expected-experiments checks, epistemic
+   confidence tiers, code-to-Methods audits, optional cross-model confirmation, and multi-round
+   `recheck`, while emitting the exact `adversarial-review.md` contract validated by
+   `check_manuscript.py`). Otherwise use the built-in brief in `references/adversarial-review.md`,
+   passing the manuscript, data/tables/figures, target venue, and reporting guideline while
    **excluding** `manuscript-plan.md` and `revision-notes.md`. Verify every candidate finding
    against the full manuscript text before ranking.
 5. **Revise and sweep.** Apply approved fixes (marking unrun Rung 5–6 items `pending-author-data`),

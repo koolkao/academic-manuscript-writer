@@ -1,5 +1,12 @@
 # Figure strategy and visual audit
 
+> **Companion skill handoff:** This guide owns high-level figure sequencing and headline-figure
+> framing inside a manuscript plan. For detailed tool-neutral figure specs (`figure-specs.md`),
+> verified data manifests (`data-manifest.md` / `numbers.json` / `palette.json`), automated
+> SVG/PNG/PDF checking (`check_figures.py`), and full 18-point multimodal visual audits (including
+> image ↔ caption ↔ referring-prose triangulation), hand off to
+> [`koolkao/academic-figures`](https://github.com/koolkao/academic-figures).
+
 Readers and reviewers routinely inspect the title, abstract, and figures before reading a paragraph
 of Results. Figures are the visual spine of the argument, not decorations glued onto finished prose.
 
