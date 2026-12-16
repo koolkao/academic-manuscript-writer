@@ -5,7 +5,7 @@ and revising scientific manuscripts across **Markdown**, **Word (`.docx`)**, and
 calibrated for clinical, biomedical, and computational research.
 
 Once structure, claims, declarations, and figures stabilize, it pairs cleanly with companion skills:
-[`koolkao/academic-manuscript-review`](https://github.com/koolkao/academic-manuscript-review) for
+[`koolkao/academic-manuscript-reviewer`](https://github.com/koolkao/academic-manuscript-reviewer) for
 isolated pre-submission red-teaming, external refereeing, code-to-Methods audits, and multi-round
 rechecks; [`koolkao/academic-figures`](https://github.com/koolkao/academic-figures) for detailed
 figure specs, provenance manifests, and multimodal visual audits; and

@@ -155,7 +155,7 @@ files.
    `preservation_check.py <original> <structural>` (when installed) to catch dropped numbers or
    citekeys.
 4. **Run isolated adversarial review (`adversarial-review.md`).** Prefer delegating to the
-   companion **`academic-manuscript-review`** skill (`redteam` mode) in a fresh subagent when
+   companion **`academic-manuscript-reviewer`** skill (`redteam` mode) in a fresh subagent when
    installed (it adds Running Technical Memory, blank-sheet expected-experiments checks, epistemic
    confidence tiers, code-to-Methods audits, optional cross-model confirmation, and multi-round
    `recheck`, while emitting the exact `adversarial-review.md` contract validated by

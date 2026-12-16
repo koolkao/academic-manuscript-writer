@@ -3,7 +3,7 @@
 > **Companion skill handoff:** For standalone pre-submission red-teaming, external journal
 > refereeing (`referee`), code-to-Methods auditing (`code-audit`), cross-model confirmation, or
 > multi-round revision verification (`recheck`), prefer the dedicated read-only companion skill
-> [`koolkao/academic-manuscript-review`](https://github.com/koolkao/academic-manuscript-review).
+> [`koolkao/academic-manuscript-reviewer`](https://github.com/koolkao/academic-manuscript-reviewer).
 > Its `adversarial-review.md` output follows the exact `REV-00`–`REV-06` Decision Matrix contract
 > checked by `scripts/check_manuscript.py`. Keep this protocol as the built-in fallback when
 > `academic-manuscript-writer` is installed alone.

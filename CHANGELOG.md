@@ -1,11 +1,11 @@
 # Changelog
 
-## 0.6.1 (2026-12-16) — Companion handoffs to `academic-manuscript-review` and `academic-figures`
+## 0.6.1 (2026-12-16) — Companion handoffs to `academic-manuscript-reviewer` and `academic-figures`
 
 - **Companion skill pointers (`SKILL.md`, `references/adversarial-review.md`,
   `references/figure-strategy.md`, `README.md`):** delegates standalone isolated red-teaming,
   external refereeing, code-to-Methods auditing, and multi-round rechecks to
-  `koolkao/academic-manuscript-review` (preserving built-in `references/adversarial-review.md` as
+  `koolkao/academic-manuscript-reviewer` (preserving built-in `references/adversarial-review.md` as
   a standalone fallback and keeping exact `REV-00`–`REV-06` compatibility), and points detailed
   figure specs, provenance manifests, and multimodal visual audits to `koolkao/academic-figures`.
 
